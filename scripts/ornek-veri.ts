@@ -51,6 +51,8 @@ for (let i = cells.length - 1; i > 0; i--) {
 }
 
 const osm = readJson<Record<string, { lat: number; lon: number } | null>>("data/cache/osm-koyler.json", {});
+// Önbellek yoksa mevcut data/villages.json'daki gerçek (approx: false) konumlar kullanılır
+for (const v of readJson<Village[]>("data/villages.json", [])) if (!v.approx && !osm[v.slug]) osm[v.slug] = { lat: v.lat, lon: v.lon };
 const villages: Village[] = seed.map(([ejName], i) => {
   const name = DISPLAY[ejName] ?? ejName;
   const real = osm[slugify(name)];
