@@ -248,7 +248,7 @@ export function ListingFlags({ listingId }: { listingId: string }) {
   const items: [string, string, IconName][] = [
     ["satildi", "Bu parsel satıldı", "check"],
     ["fiyat_degisti", "Fiyatı değişti", "tag"],
-    ["yol_elektrik", "Yol / elektrik durumu", "road"],
+    ["yol_elektrik", "Yol / elektrik", "road"],
     ["hatali", "Bilgi hatalı", "info"],
   ];
   if (state.status === "ok") return <Success title="Teşekkürler!">{state.message}</Success>;

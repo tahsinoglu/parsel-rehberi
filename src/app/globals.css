@@ -276,8 +276,9 @@ html.js [data-reveal="scale"].is-in { transform: none; }
 .tip { position: relative; display: inline-flex; }
 .tip > button { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line-2); background: transparent; color: var(--muted); font: 800 12px var(--sans); cursor: help; display: grid; place-items: center; padding: 0; }
 .tip > button::after { content: ""; position: absolute; inset: -11px; }
-.tip-body { position: absolute; z-index: 30; bottom: calc(100% + 8px); left: 50%; width: 260px; transform: translateX(-50%) translateY(4px); opacity: 0; pointer-events: none; background: var(--ink); color: var(--bg); border-radius: 12px; padding: 10px 12px; font-size: 13px; font-weight: 500; line-height: 1.45; box-shadow: var(--sh-float); transition: opacity 0.2s, transform 0.3s var(--spring); }
-.tip:hover .tip-body, .tip:focus-within .tip-body { opacity: 1; transform: translateX(-50%); pointer-events: auto; }
+.tip-body { position: absolute; z-index: 30; bottom: calc(100% + 8px); right: -6px; width: min(260px, 78vw); transform: translateY(4px); visibility: hidden; opacity: 0; pointer-events: none; background: var(--ink); color: var(--bg); border-radius: 12px; padding: 10px 12px; font-size: 13px; font-weight: 500; line-height: 1.45; box-shadow: var(--sh-float); transition: opacity 0.2s, transform 0.3s var(--spring); }
+.tip:hover .tip-body, .tip:focus-within .tip-body { opacity: 1; transform: none; pointer-events: auto; visibility: visible; }
+fieldset { min-width: 0; }
 
 /* MDX içerik */
 .prose { font-size: 17.5px; line-height: 1.75; }

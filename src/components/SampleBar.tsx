@@ -6,7 +6,8 @@ export function SampleBar() {
   return (
     <div className="sample-bar">
       <div className="wrap py-2 text-[13px] font-bold flex items-center justify-center gap-2 text-center">
-        <span>Örnek veri: köy özetleri gerçek taramadan, ilanlar ve parsel çizimleri bu özetlerden üretildi.</span>
+        <span className="sm:hidden">Örnek veri gösteriliyor.</span>
+        <span className="hidden sm:inline">Örnek veri: köy özetleri gerçek taramadan, ilanlar ve parsel çizimleri bu özetlerden üretildi.</span>
         <Link href="/veri-kaynaklari#ornek-veri" className="underline underline-offset-2 whitespace-nowrap">Ne demek?</Link>
       </div>
     </div>

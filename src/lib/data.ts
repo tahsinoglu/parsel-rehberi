@@ -194,12 +194,15 @@ export function districtSummary(category: CategoryKey = "tarla") {
 export function weekly(limit = 6) {
   const act = activeListings.filter((l) => l.category === "tarla");
   const yeni = act.filter((l) => daysBetween(l.firstSeen, TODAY) <= 7).sort((a, b) => (a.firstSeen < b.firstSeen ? 1 : -1));
-  const dusen = act.filter((l) => l.priceDropped).sort((a, b) => (b.lastDropPct ?? 0) - (a.lastDropPct ?? 0));
+  const lastDrop = (l: ListingView) => [...l.events].reverse().find((e) => e.type === "fiyat_dustu")?.at ?? "";
+  // Son 30 gündeki fiyat düşüşleri (en yeni önce); sayaç yalnızca bu haftayı sayar
+  const dusen = act.filter((l) => l.priceDropped && daysBetween(lastDrop(l), TODAY) <= 30).sort((a, b) => (lastDrop(a) < lastDrop(b) ? 1 : -1));
+  const dusenWeek = dusen.filter((l) => daysBetween(lastDrop(l), TODAY) <= 7);
   const uzun = act.slice().sort((a, b) => b.daysOnMarket - a.daysOnMarket);
   const ucuz = act.filter((l) => l.vsMedian != null && l.tapu !== "hisseli").sort((a, b) => a.vsMedian! - b.vsMedian!);
   return {
     yeniCount: yeni.length,
-    dusenCount: dusen.length,
+    dusenCount: dusenWeek.length,
     yeni: yeni.slice(0, limit),
     dusen: dusen.slice(0, limit),
     uzun: uzun.slice(0, limit),

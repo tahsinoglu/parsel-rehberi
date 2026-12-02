@@ -7,7 +7,11 @@
     "build": "next build",
     "start": "next start",
     "postinstall": "node scripts/copy-maplibre-worker.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "tara": "tsx --env-file-if-exists=.env.local scripts/tara.ts",
+    "bulten": "tsx --env-file-if-exists=.env.local scripts/bulten.ts",
+    "ornek-veri": "tsx scripts/ornek-veri.ts",
+    "test": "tsx --test scripts/test/*.test.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
