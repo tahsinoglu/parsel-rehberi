@@ -2,8 +2,8 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { FeatureCollection, Polygon } from "geojson";
-import { MapView, type VillagePoint } from "@/components/map/MapView";
+import type { FeatureCollection, MultiPolygon, Polygon } from "geojson";
+import { MapView, type BoundaryProps, type VillagePoint } from "@/components/map/MapView";
 import type { MapConfig } from "@/lib/config";
 import type { NeighborProps, ParcelProps } from "@/lib/geojson";
 import { Icon } from "@/components/Icon";
@@ -34,6 +34,7 @@ type Props = {
   bbox: [number, number, number, number];
   categories: { key: string; label: string }[];
   approxVillages: boolean;
+  boundaries: Record<string, { type: "Polygon" | "MultiPolygon"; coordinates: unknown }>;
 };
 
 type Sort = "yeni" | "ucuz" | "uzun";
@@ -148,6 +149,19 @@ export function HaritaApp(p: Props) {
       }),
     [p.villages, cat, p.districtMedian],
   );
+
+  const boundaryFC = useMemo<FeatureCollection<Polygon | MultiPolygon, BoundaryProps>>(
+    () => ({
+      type: "FeatureCollection",
+      features: villagePoints
+        .filter((v) => p.boundaries[v.slug])
+        .map((v) => ({ type: "Feature", geometry: p.boundaries[v.slug] as Polygon, properties: { slug: v.slug, name: v.name, color: v.color } })),
+    }),
+    [villagePoints, p.boundaries],
+  );
+
+  const geomKeys = useMemo(() => new Set([...p.parcels.features, ...p.neighbors.features].map((f) => f.properties.key)), [p.parcels, p.neighbors]);
+  const hasGeom = (k: string) => geomKeys.has(k);
 
   const villageListings = useMemo(() => {
     const arr = filtered.filter((l) => l.village === village?.slug);
@@ -304,10 +318,11 @@ export function HaritaApp(p: Props) {
           config={p.config}
           base={base}
           villages={villagePoints}
+          boundaries={boundaryFC}
           parcels={p.config.parcelGeometry ? mapParcels : undefined}
           neighbors={p.config.parcelGeometry ? p.neighbors : undefined}
           showNeighbors={showNb}
-          selectedKey={p.config.parcelGeometry ? sel?.kind !== "listing" ? sel?.key ?? null : null : null}
+          selectedKey={p.config.parcelGeometry && sel && sel.kind !== "listing" && hasGeom(sel.key) ? sel.key : null}
           selectedVillage={village?.slug ?? null}
           bounds={p.bbox}
           onSelectParcel={chooseParcel}
@@ -321,7 +336,7 @@ export function HaritaApp(p: Props) {
             <button type="button" aria-pressed={base === "uydu"} onClick={() => setBase("uydu")}>Uydu</button>
             <button type="button" aria-pressed={base === "sade"} onClick={() => setBase("sade")}>Sade</button>
           </div>
-          {p.config.parcelGeometry && (
+          {p.config.parcelGeometry && p.neighbors.features.length > 0 && (
             <button type="button" aria-pressed={showNb} onClick={() => setShowNb((s) => !s)} className="btn btn-sm !min-h-[40px] bg-[color-mix(in_srgb,var(--bg)_88%,transparent)] backdrop-blur-md border border-line shadow-[var(--sh-soft)] text-ink">
               <span className={`w-4 h-4 rounded-[5px] border-2 grid place-items-center transition-colors ${showNb ? "bg-ink border-ink text-[var(--bg)]" : "border-[var(--line-2)]"}`}>{showNb && <Icon name="check" size={11} strokeWidth={3} />}</span>
               Komşu parseller
@@ -373,7 +388,7 @@ function ListingRow({ l, onClick }: { l: LiteListing; onClick: () => void }) {
           {l.band && <span className={`badge badge-${l.band} !text-[11px]`}>{l.band === "ucuz" ? "Ucuz" : l.band === "pahali" ? "Pahalı" : "Ortalama"}</span>}
           {l.tapu === "hisseli" && <span className="badge badge-line !text-[11px]">Hisseli</span>}
           {l.dropped && <span className="badge badge-ucuz !text-[11px]">Fiyat düştü</span>}
-          {!l.key && <span className="badge badge-soft !text-[11px]">Konumu belirsiz</span>}
+          {!l.key && <span className="badge badge-soft !text-[11px]">{l.ornek ? "Örnek ilan" : "Konumu belirsiz"}</span>}
         </span>
       </span>
     </button>
@@ -390,7 +405,7 @@ function ParcelPanel({ l, coords, village, parcelGeometry, onBack }: { l: LiteLi
       <div className="flex items-start justify-between gap-3">
         <div>
           <div className="eyebrow">{l.villageName}</div>
-          <h2 className="text-[24px] font-extrabold tracking-tight mt-1">{l.ada ? `${l.ada} ada / ${l.parsel} parsel` : "Konumu belirsiz ilan"}</h2>
+          <h2 className="text-[24px] font-extrabold tracking-tight mt-1">{l.ada ? `${l.ada} ada / ${l.parsel} parsel` : l.ornek ? "Örnek ilan" : "Konumu belirsiz ilan"}</h2>
         </div>
         {coords && <div className="rounded-[14px] bg-soft p-1 shrink-0 anim-pop"><ParcelShape coords={coords} size={60} dashed={l.tapu === "hisseli"} /></div>}
       </div>

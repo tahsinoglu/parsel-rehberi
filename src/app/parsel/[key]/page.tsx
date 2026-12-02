@@ -12,7 +12,7 @@ import { FollowButton, ListingFlags, ShareButtons } from "@/components/contrib";
 import { SponsorSlot } from "@/components/SponsorSlot";
 import { Icon } from "@/components/Icon";
 import { InfoTip } from "@/components/InfoTip";
-import { getParcel, getVillage, listingForParcel, listingsForParcel, listingViews, meta } from "@/lib/data";
+import { getParcel, getVillage, listingForParcel, listingsForParcel, listingViews, meta, villageBoundaries } from "@/lib/data";
 import { dateTr, durationTr, m2, num, ppm2, tl } from "@/lib/format";
 import { googleSatUrl, mapConfig, siteConfig, tkgmParcelUrl } from "@/lib/config";
 import { listingParcelsFC, neighborsFC } from "@/lib/geojson";
@@ -27,13 +27,12 @@ export const dynamicParams = false;
 
 export async function generateMetadata({ params }: { params: Promise<{ key: string }> }): Promise<Metadata> {
   const { key } = await params;
-  const p = getParcel(key);
   const l = listingForParcel(key);
-  if (!p || !l) return {};
-  const v = getVillage(p.village);
+  if (!l) return {};
+  const v = getVillage(l.village);
   return {
-    title: `${v?.name} ${p.ada} ada / ${p.parsel} parsel · ${ppm2(l.ppm2)}`,
-    description: `${v?.name} (Kandıra) ${p.ada}/${p.parsel}: ${m2(l.areaM2)}, ${tl(l.priceTry)}. ${durationTr(l.daysOnMarket)} satışta${l.relistCount > 1 ? `, ${l.relistCount} kez ilana çıktı` : ""}. Köy medyanına göre konumu ve ilan geçmişi.`,
+    title: `${v?.name} ${l.ada} ada / ${l.parsel} parsel · ${ppm2(l.ppm2)}`,
+    description: `${v?.name} (Kandıra) ${l.ada}/${l.parsel}: ${m2(l.areaM2)}, ${tl(l.priceTry)}. ${durationTr(l.daysOnMarket)} satışta${l.relistCount > 1 ? `, ${l.relistCount} kez ilana çıktı` : ""}. Köy medyanına göre konumu ve ilan geçmişi.`,
     alternates: { canonical: `/parsel/${key}` },
   };
 }
@@ -49,20 +48,25 @@ function Row({ k, v, tip }: { k: string; v: React.ReactNode; tip?: React.ReactNo
 
 export default async function ParselPage({ params }: { params: Promise<{ key: string }> }) {
   const { key } = await params;
+  // Parsel geometrisi (TKGM) henüz alınmamış olabilir: o durumda sayfa ilan bilgisiyle çalışır
   const p = getParcel(key);
   const l = listingForParcel(key);
-  if (!p || !l) notFound();
-  const v = getVillage(p.village)!;
+  if (!l) notFound();
+  const v = getVillage(l.village)!;
+  const mahalleId = Number(key.split("-")[0]);
+  const ada = l.ada ?? p?.ada ?? "";
+  const parsel = l.parsel ?? p?.parsel ?? "";
   const chain = listingsForParcel(key);
   const cfg = mapConfig();
-  const [lon, lat] = ringCentroid(p.coordinates[0]);
-  const bb = bboxOf(p.coordinates);
+  const [lon, lat] = p ? ringCentroid(p.coordinates[0]) : [v.lon, v.lat];
+  const bb = p ? bboxOf(p.coordinates) : null;
   const pad = 0.004;
+  const nitelik = p?.nitelik ?? l.imar;
   const rules = loadRules();
-  const evals = evaluate(rules, { nitelik: nitelikKey(p.nitelik), alan: p.areaM2, tapu: l.tapu, yerlesik: null, aileAlan: null });
+  const evals = evaluate(rules, { nitelik: nitelikKey(nitelik), alan: p?.areaM2 ?? l.areaM2, tapu: l.tapu, yerlesik: null, aileAlan: null });
   const url = `${siteConfig.url}/parsel/${key}`;
-  const areaDiff = (l.areaM2 - p.areaM2) / p.areaM2;
-  const alanUyumsuz = l.flags.includes("alan_uyumsuz") || (l.tapu !== "hisseli" && Math.abs(areaDiff) > 0.1);
+  const alanUyumsuz = !!p && (l.flags.includes("alan_uyumsuz") || (l.tapu !== "hisseli" && Math.abs((l.areaM2 - p.areaM2) / p.areaM2) > 0.1));
+  const boundary = villageBoundaries[v.slug];
 
   return (
     <Page>
@@ -72,22 +76,26 @@ export default async function ParselPage({ params }: { params: Promise<{ key: st
           <Icon name="chevronRight" size={13} />
           <Link href={`/kocaeli/kandira/${v.slug}`} transitionTypes={["nav-back"]} className="hover:text-ink no-underline">{v.name}</Link>
           <Icon name="chevronRight" size={13} />
-          <span className="text-ink">{p.ada}/{p.parsel}</span>
+          <span className="text-ink">{ada}/{parsel}</span>
         </nav>
         <div className="mt-5 flex items-center gap-5">
           <div className="rounded-[20px] bg-soft p-2 shrink-0">
-            <ParcelShape coords={p.coordinates} size={88} name={`parsel-${key}`} dashed={l.tapu === "hisseli"} />
+            {p ? (
+              <ParcelShape coords={p.coordinates} size={88} name={`parsel-${key}`} dashed={l.tapu === "hisseli"} />
+            ) : (
+              <div className="w-[88px] h-[88px] grid place-items-center text-muted" title="Parsel sınırı henüz alınmadı"><Icon name="pin" size={30} /></div>
+            )}
           </div>
           <div className="min-w-0">
             <div className="eyebrow">Parsel karnesi</div>
-            <h1 className="t-1 mt-1 anim-up">{v.name} {p.ada} ada / {p.parsel} parsel</h1>
+            <h1 className="t-1 mt-1 anim-up">{v.name} {ada} ada / {parsel} parsel</h1>
             <div className="mt-3 flex flex-wrap gap-1.5 anim-up" style={{ animationDelay: ".08s" }}>
               <BandBadge band={l.band} vs={l.vsMedian} />
               {l.tapu === "hisseli" && <HisseliBadge />}
               {l.priceDropped && <DropBadge pct={l.lastDropPct} />}
               {!l.active && <span className="badge badge-soft">İlandan kalktı</span>}
               {l.ornek && <span className="badge badge-sample">Örnek ilan</span>}
-              {p.ornek && <span className="badge badge-sample">Örnek geometri</span>}
+              {p?.ornek && <span className="badge badge-sample">Örnek geometri</span>}
             </div>
           </div>
         </div>
@@ -97,7 +105,7 @@ export default async function ParselPage({ params }: { params: Promise<{ key: st
         {/* Harita */}
         <div className="lg:sticky lg:top-[calc(var(--header-h)+16px)] space-y-3">
           <div className="relative rounded-[24px] overflow-hidden border border-line h-[340px] sm:h-[460px] bg-[#1d2a22] anim-up">
-            {cfg.parcelGeometry ? (
+            {cfg.parcelGeometry && p && bb ? (
               <MapView
                 config={cfg}
                 parcels={listingParcelsFC([l])}
@@ -107,13 +115,26 @@ export default async function ParselPage({ params }: { params: Promise<{ key: st
                 className="absolute inset-0"
               />
             ) : (
-              <MapView config={cfg} villages={[{ slug: v.slug, name: v.name, lat: v.lat, lon: v.lon, color: "#e5484d" }]} center={[v.lon, v.lat]} zoom={12.5} className="absolute inset-0" />
+              <MapView
+                config={cfg}
+                villages={[{ slug: v.slug, name: v.name, lat: v.lat, lon: v.lon, color: "#e5484d" }]}
+                boundaries={boundary ? { type: "FeatureCollection", features: [{ type: "Feature", geometry: boundary as never, properties: { slug: v.slug, name: v.name, color: "#d9822b" } }] } : undefined}
+                fitBoundary={!!boundary}
+                center={[v.lon, v.lat]}
+                zoom={12.5}
+                className="absolute inset-0"
+              />
+            )}
+            {!p && (
+              <div className="absolute left-3 right-16 top-3 card p-3 small shadow-[var(--sh-float)]">
+                <b>Parsel sınırı henüz yok.</b> İlandaki ada/parsel ilk TKGM taramasında haritaya işlenecek. Şimdilik köy sınırı gösteriliyor; parselin yerini TKGM Parsel Sorgu’da görebilirsiniz.
+              </div>
             )}
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <a href={l.url} target="_blank" rel="noopener nofollow" className="btn btn-line btn-sm">İlanı aç <Icon name="external" size={15} /></a>
-            <a href={googleSatUrl(lat, lon)} target="_blank" rel="noopener" className="btn btn-line btn-sm">Uydudan bak <Icon name="external" size={15} /></a>
-            <a href={tkgmParcelUrl(p.mahalleId, p.ada, p.parsel)} target="_blank" rel="noopener nofollow" className="btn btn-line btn-sm">Parseli TKGM’de gör <Icon name="external" size={15} /></a>
+            <a href={googleSatUrl(lat, lon)} target="_blank" rel="noopener" className="btn btn-line btn-sm">{p ? "Uydudan bak" : "Köyü uydudan gör"} <Icon name="external" size={15} /></a>
+            <a href={tkgmParcelUrl(mahalleId, ada, parsel)} target="_blank" rel="noopener nofollow" className="btn btn-line btn-sm">Parseli TKGM’de gör <Icon name="external" size={15} /></a>
           </div>
           <p className="tiny muted m-0">İlan fotoğrafı ve açıklaması kopyalanmaz; ayrıntılar için orijinal ilana bakın.</p>
         </div>
@@ -150,17 +171,17 @@ export default async function ParselPage({ params }: { params: Promise<{ key: st
               <Row k="İlandaki alan" v={m2(l.areaM2)} />
               <Row
                 k="Tapu alanı"
-                v={<>{num(p.areaM2, 2)} m²{alanUyumsuz && <span className="badge badge-pahali ml-2">Alan uyumsuz</span>}</>}
-                tip={<>TKGM Parsel Sorgu verisi ({dateTr(p.fetchedAt)}). Müstakil tapuda ilandaki alanla %10’dan fazla fark varsa işaretlenir.</>}
+                v={p ? <>{num(p.areaM2, 2)} m²{alanUyumsuz && <span className="badge badge-pahali ml-2">Alan uyumsuz</span>}</> : <span className="muted font-semibold">TKGM’den alınacak</span>}
+                tip={p ? <>TKGM Parsel Sorgu verisi ({dateTr(p.fetchedAt)}). Müstakil tapuda ilandaki alanla %10’dan fazla fark varsa işaretlenir.</> : undefined}
               />
-              <Row k="Nitelik" v={p.nitelik ?? "—"} />
-              <Row k="Mevkii" v={p.mevkii ?? "—"} />
+              <Row k="Nitelik" v={p?.nitelik ?? "—"} />
+              <Row k="Mevkii" v={p?.mevkii ?? "—"} />
               <Row k="Tapu tipi" v={l.tapu === "hisseli" ? "Hisseli" : l.tapu === "mustakil" ? "Müstakil" : "Belirtilmemiş"} tip={l.tapu === "hisseli" ? "Hisseli tapu: tarlanın tamamı değil, bir payı satılıyor." : undefined} />
               <Row k="İmar durumu (ilana göre)" v={l.imar ?? "—"} />
-              <Row k="Pafta" v={p.pafta ?? "—"} />
+              <Row k="Pafta" v={p?.pafta ?? "—"} />
             </dl>
             <div className="mt-5 flex flex-wrap gap-2">
-              <FollowButton id={`parsel:${key}`} label={`${v.name} ${p.ada}/${p.parsel}`} />
+              <FollowButton id={`parsel:${key}`} label={`${v.name} ${ada}/${parsel}`} />
               <Link href={`/alarm?koy=${v.slug}`} className="btn btn-line btn-sm"><Icon name="bell" /> Fiyatı düşerse haber ver</Link>
             </div>
           </div>
@@ -184,8 +205,8 @@ export default async function ParselPage({ params }: { params: Promise<{ key: st
           <div>
             <div className="eyebrow">Kural özeti</div>
             <h2 className="t-2 mt-2">Bu arazide ne yapabilirim?</h2>
-            <p className="small muted mt-3">Nitelik ({p.nitelik}), alan ve tapu tipine göre genel bir özet. Köy yerleşik alanı ve ailenizin diğer arazileri hesaba katılmadı.</p>
-            <Link href={`/ne-yapabilirim?nitelik=${nitelikKey(p.nitelik)}&alan=${Math.round(p.areaM2)}&tapu=${l.tapu ?? ""}`} className="btn btn-ink btn-sm mt-3">Kendi durumumla test et</Link>
+            <p className="small muted mt-3">Nitelik ({nitelik ?? "bilinmiyor"}), alan ve tapu tipine göre genel bir özet. Köy yerleşik alanı ve ailenizin diğer arazileri hesaba katılmadı.</p>
+            <Link href={`/ne-yapabilirim?nitelik=${nitelikKey(nitelik) ?? ""}&alan=${Math.round(p?.areaM2 ?? l.areaM2)}&tapu=${l.tapu ?? ""}`} className="btn btn-ink btn-sm mt-3">Kendi durumumla test et</Link>
           </div>
           <RuleResults items={evals} note={rules.genel_not} />
         </div>
@@ -196,7 +217,7 @@ export default async function ParselPage({ params }: { params: Promise<{ key: st
           <h2 className="t-3">Paylaşın</h2>
           <p className="small muted mt-1 mb-0">WhatsApp’ta uydu görüntüsü ve fiyatla düzgün önizleme çıkar.</p>
         </div>
-        <ShareButtons url={url} text={`${v.name} ${p.ada}/${p.parsel}: ${ppm2(l.ppm2)}, ${durationTr(l.daysOnMarket)} satışta.`} />
+        <ShareButtons url={url} text={`${v.name} ${ada}/${parsel}: ${ppm2(l.ppm2)}, ${durationTr(l.daysOnMarket)} satışta.`} />
         <div className="md:col-span-2"><SponsorSlot slot="parsel-alt" fallbackTitle="Bahçeni kur: fidan, damla sulama, çit" /></div>
         <p className="tiny muted md:col-span-2 m-0">Kaynak: Emlakjet ilanı, TKGM parsel verisi. Son tarama {dateTr(meta.lastScan)}. İlan fiyatları pazarlık öncesi istenen fiyattır.</p>
       </section>

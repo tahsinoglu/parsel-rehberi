@@ -12,7 +12,7 @@ import { MapView } from "@/components/map/MapView";
 import { Icon } from "@/components/Icon";
 import { Accent } from "@/components/Underline";
 import {
-  districtSummary, getParcel, getVillage, isSample, listingsForVillage, meta, uiCategories, villages, villageStats, categoryLabel,
+  districtSummary, getParcel, getVillage, villageBoundaries, isSample, listingsForVillage, meta, uiCategories, villages, villageStats, categoryLabel,
 } from "@/lib/data";
 import { durationPlain, monthYear, num, pct, ppm2, dateTr } from "@/lib/format";
 import { FIELD_QUESTIONS } from "@/lib/questions";
@@ -141,6 +141,8 @@ export function KoyView({ koy, cat }: { koy: string; cat: CategoryKey }) {
             parcels={cfg.parcelGeometry ? listingParcelsFC(list) : undefined}
             neighbors={cfg.parcelGeometry ? neighborsFC(keys) : undefined}
             selectedVillage={koy}
+            boundaries={villageBoundaries[koy] ? { type: "FeatureCollection", features: [{ type: "Feature", geometry: villageBoundaries[koy] as never, properties: { slug: koy, name: v.name, color: "#d9822b" } }] } : undefined}
+            fitBoundary={!!villageBoundaries[koy]}
             center={[v.lon, v.lat]}
             zoom={13}
             className="absolute inset-0"

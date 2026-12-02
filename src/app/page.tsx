@@ -71,17 +71,21 @@ export default function Home() {
           </div>
 
           {/* Vitrin: gerçek bir parsel kartı */}
-          {showcase && showcaseParcel && (
+          {showcase && (
             <div className="relative mx-auto w-full max-w-[420px] my-6 anim-up" style={{ animationDelay: ".3s" }}>
               <Link href={`/parsel/${showcase.parcelKey}`} transitionTypes={["nav-forward"]} className="card block p-6 no-underline shadow-[var(--sh-float)] rotate-[1.2deg] hover:rotate-0 transition-transform duration-700 ease-[var(--spring)]">
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <div className="eyebrow">Örnek parsel kartı</div>
                     <div className="mt-2 text-[22px] font-extrabold tracking-tight">{showcase.villageName} {showcase.ada}/{showcase.parsel}</div>
-                    <div className="small muted font-semibold">{m2(showcase.areaM2)} · {showcaseParcel.nitelik}</div>
+                    <div className="small muted font-semibold">{m2(showcase.areaM2)} · {showcaseParcel?.nitelik ?? showcase.imar ?? "Tarla"}</div>
                   </div>
                   <div className="rounded-[16px] bg-soft p-1.5">
-                    <ParcelShape coords={showcaseParcel.coordinates} size={78} name={`parsel-${showcase.parcelKey}`} />
+                    {showcaseParcel ? (
+                      <ParcelShape coords={showcaseParcel.coordinates} size={78} name={`parsel-${showcase.parcelKey}`} />
+                    ) : (
+                      <div className="w-[78px] h-[78px] grid place-items-center text-[#e5484d]"><Icon name="pin" size={30} /></div>
+                    )}
                   </div>
                 </div>
                 <div className="mt-5 flex items-end justify-between gap-3">

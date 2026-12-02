@@ -2,13 +2,13 @@
  * ÖRNEK VERİ ÜRETİCİ (yalnızca geliştirme için)
  *
  * seed/village_stats_2026-12-02.json'daki gerçek köy özetlerinden (ilan sayısı, medyan, min, maks)
- * tekrarlanabilir ÖRNEK ilanlar ve ÖRNEK parsel geometrileri üretir. Böylece ilk gerçek tarama
- * yapılmadan da harita, köy ve parsel sayfaları dolu görünür.
+ * tekrarlanabilir ÖRNEK ilanlar üretir. Böylece ilk gerçek tarama yapılmadan da köy sayfaları ve listeler dolu görünür.
  *
  * - Üretilen her ilan `ornek: true` işaretlidir; sitede "Örnek veri" şeridi görünür.
- * - Köy konumları YAKLAŞIKTIR (`approx: true`). `npm run koy-konum` gerçek konumları getirir.
- * - Şartnamedeki bilinen 3 ilanın (Nasuhlar 111/2, Kocakaymaz 153/378, Sepetçi 117/114) rakamları gerçektir;
- *   geometrileri yine örnektir.
+ * - Örnek ilanlara ada/parsel ve parsel çizimi ÜRETİLMEZ (haritada yanıltıcı olmasın).
+ * - Köy konumları data/cache/osm-koyler.json'dan (npm run koy-konum, OpenStreetMap) gelir; yoksa yaklaşık ızgara.
+ * - Şartnamedeki bilinen 3 ilanın (Nasuhlar 111/2, Kocakaymaz 153/378, Sepetçi 117/114) rakamları ve ada/parselleri
+ *   gerçektir; parsel sınırları ilk TKGM taramasında gelir.
  * - İlk `npm run tara` bu dosyaları gerçek veriyle değiştirir.
  *
  * Çalıştırma: npm run ornek-veri
@@ -50,8 +50,10 @@ for (let i = cells.length - 1; i > 0; i--) {
   [cells[i], cells[j]] = [cells[j], cells[i]];
 }
 
+const osm = readJson<Record<string, { lat: number; lon: number } | null>>("data/cache/osm-koyler.json", {});
 const villages: Village[] = seed.map(([ejName], i) => {
   const name = DISPLAY[ejName] ?? ejName;
+  const real = osm[slugify(name)];
   const tkgmName = aliases[ejName] ?? (known[name] ? name : null);
   const cell = cells[i % cells.length];
   return {
@@ -61,9 +63,9 @@ const villages: Village[] = seed.map(([ejName], i) => {
     emlakjetNames: [ejName],
     tkgmName,
     tkgmId: known[tkgmName ?? name] ?? null,
-    lon: +(cell[0] + (rnd() - 0.5) * 0.012).toFixed(5),
-    lat: +(cell[1] + (rnd() - 0.5) * 0.008).toFixed(5),
-    approx: true,
+    lon: real ? real.lon : +(cell[0] + (rnd() - 0.5) * 0.012).toFixed(5),
+    lat: real ? real.lat : +(cell[1] + (rnd() - 0.5) * 0.008).toFixed(5),
+    approx: !real,
   };
 });
 
@@ -163,14 +165,15 @@ seed.forEach(([ejName, count, med, mn, mx], vi) => {
     const price = Math.round((p2 * area) / 5000) * 5000 || p2 * area;
     const ageDays = Math.floor(Math.pow(r(), 1.6) * 430);
     const firstSeen = addDays(SCAN_DATE, -ageDays);
-    const hasParcel = r() < 0.75;
+    const hasParcel = (r(), false); // örnek ilanlara ada/parsel üretilmez
     const ada = hasParcel ? String(100 + Math.floor(r() * 120)) : null;
     const parsel = hasParcel ? String(1 + Math.floor(r() * 400)) : null;
     const ang = r() * Math.PI * 2;
     const dist = 180 + r() * 900;
     const [cx, cy] = offset(v.lon, v.lat, Math.cos(ang) * dist, Math.sin(ang) * dist);
     const parcelArea = hisseli ? area * (1.6 + r() * 3) : area;
-    const parcelKey = hasParcel ? makeParcelCluster(v, ada!, parsel!, parcelArea, cx, cy, 3 + Math.floor(r() * 5), r) : null;
+    void parcelArea; void cx; void cy;
+    const parcelKey: string | null = null;
     const id = ++ejSeq;
     const history: Listing["history"] = [{ at: firstSeen, price }];
     const events: Listing["events"] = [{ type: "yeni", at: firstSeen }];
@@ -220,8 +223,8 @@ const V = (slug: string) => villages.find((v) => v.slug === slug)!;
   const v = V("nasuhlar");
   const r = mulberry32(111002);
   const [cx, cy] = offset(v.lon, v.lat, 420, -260);
-  const key = makeParcelCluster(v, "111", "2", 7616, cx, cy, 6, r);
-  parcels.get(key)!.areaM2 = 7616.42;
+  void r; void cx; void cy;
+  const key = `${v.tkgmId}-111-2`;
   const cur = replaceFirstInVillage("nasuhlar", {
     id: "ej-18512277", sourceId: "18512277", title: "Nasuhlar'da 7.616 m² müstakil tapulu tarla",
     areaM2: 7616, priceTry: 2_145_000, listingDate: "2026-08-03", tapu: "mustakil", imar: "Tarla",
@@ -240,8 +243,8 @@ const V = (slug: string) => villages.find((v) => v.slug === slug)!;
   const v = V("kocakaymaz");
   const r = mulberry32(153378);
   const [cx, cy] = offset(v.lon, v.lat, -300, 340);
-  const key = makeParcelCluster(v, "153", "378", 899, cx, cy, 5, r);
-  parcels.get(key)!.areaM2 = 899.67;
+  void r; void cx; void cy;
+  const key = `${v.tkgmId}-153-378`;
   replaceFirstInVillage("kocakaymaz", {
     id: "ej-18799102", sourceId: "18799102", title: "Kocakaymaz'da 899 m² tarla",
     areaM2: 899, priceTry: 750_000, listingDate: "2026-12-01", tapu: "mustakil", imar: "Tarla",
@@ -253,8 +256,8 @@ const V = (slug: string) => villages.find((v) => v.slug === slug)!;
   const v = V("sepetci");
   const r = mulberry32(117114);
   const [cx, cy] = offset(v.lon, v.lat, 260, 300);
-  const key = makeParcelCluster(v, "117", "114", 2528, cx, cy, 8, r);
-  parcels.get(key)!.areaM2 = 2528.94;
+  void r; void cx; void cy;
+  const key = `${v.tkgmId}-117-114`;
   replaceFirstInVillage("sepetci", {
     id: "ej-18799233", sourceId: "18799233", title: "Sepetçi'de 2.528 m² tarla",
     areaM2: 2528, priceTry: 2_150_000, listingDate: "2026-12-01", tapu: "mustakil", imar: "Tarla",
@@ -276,12 +279,12 @@ const meta: DataMeta = {
   lastScan: SCAN_DATE,
   scans: [SCAN_DATE],
   district: "kandira",
-  note: "Örnek veri: köy özetleri 2 Aralık 2026 taramasından, ilanlar ve parsel çizimleri bu özetlerden üretildi.",
+  note: "Örnek veri: köy özetleri 2 Aralık 2026 taramasından, ilanlar bu özetlerden üretildi. Parsel çizimi yok.",
 };
 
 writeJson("data/villages.json", villages);
 writeJson("data/listings.json", listings, false);
-writeJson("data/parcels.json", [...parcels.values()], false);
+writeJson("data/parcels.json", [], false);
 writeJson("data/village-stats.json", []);
 writeJson("data/meta.json", meta);
-console.log(`Örnek veri: ${villages.length} köy, ${listings.length} ilan, ${parcels.size} parsel.`);
+console.log(`Örnek veri: ${villages.length} köy (${villages.filter((v) => !v.approx).length} gerçek konum), ${listings.length} ilan.`);

@@ -23,6 +23,7 @@ Anahtarsız da çalışır: örnek veri, Esri uydu altlığı (yalnızca gelişt
 | `npm test` | Veri hattı ve kural motoru testleri |
 | `npm run tara -- --ilce=kandira` | Haftalık tarama + kontrol raporu (`reports/`) |
 | `npm run bulten [-- --gonder]` | Haftalık bülten (md, WhatsApp metni, Instagram görseli) |
+| `npm run koy-konum` | Köylerin gerçek merkezi ve sınırı (OpenStreetMap) |
 | `npm run ornek-veri` | Seed'den örnek ilan/parsel üretir (yalnızca geliştirme) |
 
 ## Ortam değişkenleri

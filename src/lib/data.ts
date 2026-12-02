@@ -7,6 +7,7 @@ import listingsJson from "../../data/listings.json";
 import parcelsJson from "../../data/parcels.json";
 import statsJson from "../../data/village-stats.json";
 import metaJson from "../../data/meta.json";
+import boundariesJson from "../../data/village-boundaries.json";
 import categoriesJson from "../../config/categories.json";
 import districtsJson from "../../config/districts.json";
 import type { CategoryKey, DataMeta, Listing, Parcel, Village, VillageStatRow } from "./types";
@@ -18,6 +19,8 @@ export const villages = (villagesJson as unknown as Village[]).slice().sort((a, 
 export const listings = listingsJson as unknown as Listing[];
 export const parcels = parcelsJson as unknown as Parcel[];
 export const statHistory = statsJson as unknown as VillageStatRow[];
+/** Köy sınırları (OpenStreetMap, ODbL): slug → GeoJSON Polygon/MultiPolygon */
+export const villageBoundaries = boundariesJson as unknown as Record<string, { type: "Polygon" | "MultiPolygon"; coordinates: number[][][] | number[][][][] }>;
 export const categories = categoriesJson as { key: CategoryKey; label: string; emlakjet: string; main?: boolean; hiddenInUi?: boolean }[];
 export const uiCategories = categories.filter((c) => !c.hiddenInUi);
 export const district = districtsJson[0] as unknown as {

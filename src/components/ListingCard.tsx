@@ -29,7 +29,7 @@ export function ListingCard({ l, coords, showVillage = true, note }: { l: CardLi
           {coords ? (
             <ParcelShape coords={coords} size={58} name={l.parcelKey ? `parsel-${l.parcelKey}` : undefined} dashed={l.tapu === "hisseli"} />
           ) : (
-            <div className="w-[58px] h-[58px] grid place-items-center text-muted" title="Konumu belirsiz (ada/parsel yok)">
+            <div className="w-[58px] h-[58px] grid place-items-center text-muted" title={l.ornek ? "Örnek ilan: parsel bilgisi yok" : l.ada ? "Parsel sınırı henüz alınmadı" : "Konumu belirsiz (ada/parsel yok)"}>
               <Icon name="pin" size={22} />
             </div>
           )}
@@ -43,7 +43,7 @@ export function ListingCard({ l, coords, showVillage = true, note }: { l: CardLi
       </div>
       <div className="mt-4 pt-3 border-t border-line flex items-center justify-between tiny muted font-semibold">
         <span className="inline-flex items-center gap-1.5"><Icon name="clock" size={14} /> {durationTr(l.daysOnMarket)} satışta</span>
-        {note ?? (l.ada ? <span className="tabular">{l.ada} ada / {l.parsel} parsel</span> : <span>Konumu belirsiz</span>)}
+        {note ?? (l.ada ? <span className="tabular">{l.ada} ada / {l.parsel} parsel</span> : <span>{l.ornek ? "Örnek ilan" : "Konumu belirsiz"}</span>)}
       </div>
     </Link>
   );

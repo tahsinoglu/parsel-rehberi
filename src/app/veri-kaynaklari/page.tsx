@@ -17,7 +17,7 @@ export default function Page() {
         <tbody>
           <tr><td>Emlakjet</td><td>İlan listesi (köy, m², fiyat, tarih, link) ve ilan detayındaki ada, parsel, tapu ve imar durumu. Fotoğraf ve açıklama metni kopyalanmaz.</td><td>Haftada bir</td></tr>
           <tr><td>TKGM Parsel Sorgu</td><td>Parsel sınırı, tapu alanı, nitelik, mevkii, pafta ve komşu parseller. Aynı parsel 180 gün tekrar sorgulanmaz.</td><td>Yeni parseller için</td></tr>
-          <tr><td>OpenStreetMap</td><td>Yol, köy merkezi ve harita altlığı (ODbL).</td><td>—</td></tr>
+          <tr><td>OpenStreetMap</td><td>Köy merkezleri ve köy sınırları (Nominatim), yol ve harita altlığı (ODbL).</td><td>Gerektiğinde</td></tr>
           <tr><td>Kullanıcı katkıları</td><td>Saha bilgisi, isimsiz gerçekleşen satış aralığı, “satıldı” bildirimleri.</td><td>Sürekli</td></tr>
         </tbody>
       </table>
@@ -43,7 +43,7 @@ export default function Page() {
       <h2 id="ornek-veri">Örnek veri hakkında</h2>
       {isSample ? (
         <p>
-          Site şu an <b>örnek veriyle</b> çalışıyor. Köy özetleri (ilan sayısı, medyan, en düşük ve en yüksek m² fiyatı) {dateTr(meta.lastScan)} tarihli gerçek Emlakjet taramasından gelir. İlanlar ve parsel çizimleri bu özetlerden üretilmiştir; köy konumları yaklaşıktır. Nasuhlar 111/2, Kocakaymaz 153/378 ve Sepetçi 117/114 ilanlarının rakamları gerçektir. İlk haftalık taramadan sonra tüm veri gerçek ilanlarla değişir.
+          Site şu an <b>örnek veriyle</b> çalışıyor. Köy özetleri (ilan sayısı, medyan, en düşük ve en yüksek m² fiyatı) {dateTr(meta.lastScan)} tarihli gerçek Emlakjet taramasından gelir. Köy konumları ve sınırları OpenStreetMap’ten alınmıştır. Tek tek ilanlar bu özetlerden üretilmiş <b>örnek</b> ilanlardır; ada/parsel ve parsel çizimi içermezler. Nasuhlar 111/2, Kocakaymaz 153/378 ve Sepetçi 117/114 ilanlarının rakamları gerçektir; parsel sınırları ilk TKGM taramasında haritaya işlenecek. İlk haftalık taramadan sonra tüm ilanlar gerçek ilanlarla değişir.
         </p>
       ) : (
         <p>Site gerçek tarama verisiyle çalışıyor. Son tarama: {dateTr(meta.lastScan)}.</p>

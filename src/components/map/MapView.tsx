@@ -7,7 +7,9 @@ type LngLatBoundsLike = maplibregl.LngLatBoundsLike;
 
 if (typeof window !== "undefined") maplibregl.setWorkerUrl("/vendor/maplibre/maplibre-gl-worker.mjs");
 import { useEffect, useRef, useState } from "react";
-import type { FeatureCollection, Polygon } from "geojson";
+import type { FeatureCollection, MultiPolygon, Polygon } from "geojson";
+
+export type BoundaryProps = { slug: string; name: string; color: string };
 import type { MapConfig } from "@/lib/config";
 import type { NeighborProps, ParcelProps } from "@/lib/geojson";
 import { BAND_COLOR, buildStyle } from "./basemap";
@@ -18,6 +20,10 @@ type Props = {
   config: MapConfig;
   base?: "uydu" | "sade";
   villages?: VillagePoint[];
+  /** Köy sınırları (OSM). properties: slug, name, color */
+  boundaries?: FeatureCollection<Polygon | MultiPolygon, BoundaryProps>;
+  /** Açılışta köy sınırına sığdır */
+  fitBoundary?: boolean;
   parcels?: FeatureCollection<Polygon, ParcelProps>;
   neighbors?: FeatureCollection<Polygon, NeighborProps>;
   selectedKey?: string | null;
@@ -46,7 +52,7 @@ function bboxOfFeature(coords: number[][][]): [number, number, number, number] {
 
 export function MapView(props: Props) {
   const {
-    config, base = "uydu", villages = [], parcels, neighbors, selectedKey, selectedVillage, showNeighbors = true,
+    config, base = "uydu", villages = [], boundaries, fitBoundary = false, parcels, neighbors, selectedKey, selectedVillage, showNeighbors = true,
     bounds, center, zoom, interactive = true, className, padding,
   } = props;
   const el = useRef<HTMLDivElement>(null);
@@ -82,6 +88,37 @@ export function MapView(props: Props) {
 
     // Katmanlar stil yüklendikten sonra eklenir
     map.on("load", () => {
+      map.addSource("boundaries", { type: "geojson", data: EMPTY, promoteId: "slug" });
+      map.addLayer({
+        id: "b-fill", type: "fill", source: "boundaries",
+        paint: {
+          "fill-color": ["get", "color"],
+          "fill-opacity": ["interpolate", ["linear"], ["zoom"], 10, ["case", ["boolean", ["feature-state", "sel"], false], 0.18, ["boolean", ["feature-state", "hover"], false], 0.42, 0.3], 14, ["case", ["boolean", ["feature-state", "hover"], false], 0.12, 0.04]],
+        },
+      });
+      map.addLayer({
+        id: "b-line", type: "line", source: "boundaries",
+        paint: {
+          "line-color": ["case", ["boolean", ["feature-state", "sel"], false], "#ffffff", ["get", "color"]],
+          "line-width": ["case", ["boolean", ["feature-state", "sel"], false], 3, 1.2],
+          "line-opacity": 0.9,
+        },
+      });
+      let hoverB: string | number | null = null;
+      map.on("mousemove", "b-fill", (e) => {
+        if (map.queryRenderedFeatures(e.point, { layers: ["p-fill", "nb-fill"] }).length) return;
+        const f = e.features?.[0];
+        if (!f) return;
+        if (cb.current.onSelectVillage) map.getCanvas().style.cursor = "pointer";
+        if (hoverB != null) map.setFeatureState({ source: "boundaries", id: hoverB }, { hover: false });
+        hoverB = f.id ?? null;
+        if (hoverB != null) map.setFeatureState({ source: "boundaries", id: hoverB }, { hover: true });
+      });
+      map.on("mouseleave", "b-fill", () => {
+        map.getCanvas().style.cursor = "";
+        if (hoverB != null) map.setFeatureState({ source: "boundaries", id: hoverB }, { hover: false });
+        hoverB = null;
+      });
       map.addSource("neighbors", { type: "geojson", data: EMPTY });
       map.addSource("parcels", { type: "geojson", data: EMPTY, promoteId: "key" });
       map.addSource("selected", { type: "geojson", data: EMPTY });
@@ -150,7 +187,9 @@ export function MapView(props: Props) {
         const hit = map.queryRenderedFeatures(e.point, { layers: ["p-fill"] })[0];
         if (hit) return cb.current.onSelectParcel?.((hit.properties as ParcelProps).key);
         const nb = map.queryRenderedFeatures(e.point, { layers: ["nb-fill"] })[0];
-        if (nb) cb.current.onSelectNeighbor?.((nb.properties as NeighborProps).key);
+        if (nb) return cb.current.onSelectNeighbor?.((nb.properties as NeighborProps).key);
+        const b = map.queryRenderedFeatures(e.point, { layers: ["b-fill"] })[0];
+        if (b) cb.current.onSelectVillage?.((b.properties as BoundaryProps).slug);
       });
       setReady(true);
     });
@@ -212,6 +251,23 @@ export function MapView(props: Props) {
     map.setLayoutProperty("nb-line", "visibility", showNeighbors ? "visible" : "none");
   }, [neighbors, showNeighbors, ready]);
 
+  // Köy sınırları
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready) return;
+    (map.getSource("boundaries") as GeoJSONSource).setData((boundaries ?? EMPTY) as FeatureCollection);
+    if (fitBoundary && boundaries?.features.length) {
+      const coords = boundaries.features.flatMap((f) => (f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates)).flat();
+      map.fitBounds(bboxOfFeature(coords), { padding: 30, duration: 0 });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [boundaries, ready]);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready || !boundaries) return;
+    for (const f of boundaries.features) map.setFeatureState({ source: "boundaries", id: f.properties.slug }, { sel: f.properties.slug === selectedVillage });
+  }, [boundaries, selectedVillage, ready]);
+
   // Köy noktaları (HTML; düşük zoom'da)
   useEffect(() => {
     const map = mapRef.current;
@@ -271,6 +327,10 @@ export function MapView(props: Props) {
       let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity;
       for (const f of vp) { const [x1, y1, x2, y2] = bboxOfFeature(f.geometry.coordinates); a = Math.min(a, x1); b = Math.min(b, y1); c = Math.max(c, x2); d = Math.max(d, y2); }
       map.fitBounds([a, b, c, d], { padding: padding ?? 60, maxZoom: 15.5, duration: 1500, essential: true } as maplibregl.FitBoundsOptions);
+    } else if (cb.current.boundaries?.features.some((f) => f.properties.slug === selectedVillage)) {
+      const f = cb.current.boundaries.features.find((x) => x.properties.slug === selectedVillage)!;
+      const rings = (f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates).flat();
+      map.fitBounds(bboxOfFeature(rings), { padding: padding ?? 60, maxZoom: 15, duration: 1500, essential: true } as maplibregl.FitBoundsOptions);
     } else if (v) {
       map.flyTo({ center: [v.lon, v.lat], zoom: 13.4, duration: 1500, essential: true, padding });
     }

@@ -8,9 +8,9 @@
   ],
   "tkgmName": "Sepetçi",
   "tkgmId": 148361,
-  "lon": 30.11979,
-  "lat": 41.07194,
-  "approx": true
+  "lon": 30.08867,
+  "lat": 40.96151,
+  "approx": false
  },
  {
   "slug": "ahmethacilar",
@@ -21,9 +21,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.33553,
-  "lat": 41.06823,
-  "approx": true
+  "lon": 30.13954,
+  "lat": 40.897,
+  "approx": false
  },
  {
   "slug": "kocakaymaz",
@@ -34,9 +34,9 @@
   ],
   "tkgmName": "Kocakaymaz",
   "tkgmId": 144815,
-  "lon": 30.38692,
-  "lat": 41.05036,
-  "approx": true
+  "lon": 30.10141,
+  "lat": 40.95297,
+  "approx": false
  },
  {
   "slug": "saricaali",
@@ -47,9 +47,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.2959,
-  "lat": 41.06547,
-  "approx": true
+  "lon": 30.17013,
+  "lat": 40.95459,
+  "approx": false
  },
  {
   "slug": "safali",
@@ -60,9 +60,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.04267,
-  "lat": 41.06875,
-  "approx": true
+  "lon": 30.08402,
+  "lat": 41.08706,
+  "approx": false
  },
  {
   "slug": "calca",
@@ -73,9 +73,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.37219,
-  "lat": 41.06676,
-  "approx": true
+  "lon": 29.95316,
+  "lat": 41.00896,
+  "approx": false
  },
  {
   "slug": "akcakese",
@@ -86,9 +86,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.07277,
-  "lat": 41.03049,
-  "approx": true
+  "lon": 30.08699,
+  "lat": 40.91496,
+  "approx": false
  },
  {
   "slug": "dongelli",
@@ -99,9 +99,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.18711,
-  "lat": 41.03047,
-  "approx": true
+  "lon": 30.17199,
+  "lat": 41.01494,
+  "approx": false
  },
  {
   "slug": "egercili",
@@ -112,9 +112,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.29394,
-  "lat": 41.03071,
-  "approx": true
+  "lon": 30.04377,
+  "lat": 41.0034,
+  "approx": false
  },
  {
   "slug": "alaybey",
@@ -125,9 +125,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.09636,
-  "lat": 41.09365,
-  "approx": true
+  "lon": 30.1915,
+  "lat": 41.0926,
+  "approx": false
  },
  {
   "slug": "pinarduzu",
@@ -138,9 +138,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.22193,
-  "lat": 41.11433,
-  "approx": true
+  "lon": 30.30704,
+  "lat": 41.11706,
+  "approx": false
  },
  {
   "slug": "agacagil",
@@ -151,9 +151,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.24285,
-  "lat": 41.13494,
-  "approx": true
+  "lon": 29.98026,
+  "lat": 40.98326,
+  "approx": false
  },
  {
   "slug": "kaymaz-erikli",
@@ -164,9 +164,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.0562,
-  "lat": 41.05188,
-  "approx": true
+  "lon": 30.15186,
+  "lat": 40.91876,
+  "approx": false
  },
  {
   "slug": "mulkusehsuvar",
@@ -177,9 +177,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.18864,
-  "lat": 41.10802,
-  "approx": true
+  "lon": 30.25192,
+  "lat": 40.94877,
+  "approx": false
  },
  {
   "slug": "kefken",
@@ -190,9 +190,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 29.98353,
-  "lat": 41.13358,
-  "approx": true
+  "lon": 30.22789,
+  "lat": 41.16954,
+  "approx": false
  },
  {
   "slug": "dalca",
@@ -203,9 +203,9 @@
   ],
   "tkgmName": "Dalca",
   "tkgmId": 122353,
-  "lon": 30.22821,
-  "lat": 41.03075,
-  "approx": true
+  "lon": 30.10785,
+  "lat": 41.00829,
+  "approx": false
  },
  {
   "slug": "topluca",
@@ -216,9 +216,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.07242,
-  "lat": 41.11505,
-  "approx": true
+  "lon": 30.13414,
+  "lat": 40.9694,
+  "approx": false
  },
  {
   "slug": "teksen",
@@ -229,9 +229,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 29.94251,
-  "lat": 41.09071,
-  "approx": true
+  "lon": 29.91142,
+  "lat": 41.01482,
+  "approx": false
  },
  {
   "slug": "omerli",
@@ -242,9 +242,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.23118,
-  "lat": 41.0694,
-  "approx": true
+  "lon": 30.23614,
+  "lat": 40.91915,
+  "approx": false
  },
  {
   "slug": "akinci",
@@ -255,9 +255,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.00623,
-  "lat": 41.1103,
-  "approx": true
+  "lon": 29.96749,
+  "lat": 41.05138,
+  "approx": false
  },
  {
   "slug": "ugumce",
@@ -268,9 +268,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.05952,
-  "lat": 41.006,
-  "approx": true
+  "lon": 30.05205,
+  "lat": 40.95932,
+  "approx": false
  },
  {
   "slug": "goncaaydin",
@@ -281,9 +281,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.35217,
-  "lat": 41.04582,
-  "approx": true
+  "lon": 30.06346,
+  "lat": 40.93244,
+  "approx": false
  },
  {
   "slug": "nasuhlar",
@@ -294,9 +294,9 @@
   ],
   "tkgmName": "Nasuhlar",
   "tkgmId": 144624,
-  "lon": 30.16609,
-  "lat": 41.13187,
-  "approx": true
+  "lon": 29.9682,
+  "lat": 40.95663,
+  "approx": false
  },
  {
   "slug": "bozburun",
@@ -307,9 +307,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.27854,
-  "lat": 41.00817,
-  "approx": true
+  "lon": 30.22767,
+  "lat": 41.0251,
+  "approx": false
  },
  {
   "slug": "esentepe",
@@ -320,9 +320,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.14579,
-  "lat": 41.15529,
-  "approx": true
+  "lon": 30.23856,
+  "lat": 41.06851,
+  "approx": false
  },
  {
   "slug": "balci",
@@ -333,9 +333,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.13471,
-  "lat": 41.13695,
-  "approx": true
+  "lon": 30.19814,
+  "lat": 41.05936,
+  "approx": false
  },
  {
   "slug": "calyer",
@@ -346,9 +346,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.2383,
-  "lat": 41.09342,
-  "approx": true
+  "lon": 29.98773,
+  "lat": 40.95514,
+  "approx": false
  },
  {
   "slug": "seyitaliler",
@@ -359,9 +359,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.2114,
-  "lat": 41.04935,
-  "approx": true
+  "lon": 30.20247,
+  "lat": 40.97191,
+  "approx": false
  },
  {
   "slug": "terziler",
@@ -372,9 +372,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 29.98827,
-  "lat": 41.04552,
-  "approx": true
+  "lon": 30.10273,
+  "lat": 40.89895,
+  "approx": false
  },
  {
   "slug": "sarniclar",
@@ -385,9 +385,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.23785,
-  "lat": 41.00694,
-  "approx": true
+  "lon": 30.07596,
+  "lat": 41.02185,
+  "approx": false
  },
  {
   "slug": "alefli",
@@ -398,9 +398,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.12817,
-  "lat": 41.00259,
-  "approx": true
+  "lon": 30.27131,
+  "lat": 40.95913,
+  "approx": false
  },
  {
   "slug": "gebesler",
@@ -411,9 +411,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.26515,
-  "lat": 41.02365,
-  "approx": true
+  "lon": 29.99848,
+  "lat": 41.00796,
+  "approx": false
  },
  {
   "slug": "akcaova",
@@ -424,9 +424,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.13358,
-  "lat": 41.04469,
-  "approx": true
+  "lon": 29.95016,
+  "lat": 41.03825,
+  "approx": false
  },
  {
   "slug": "tatarahmet",
@@ -437,9 +437,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.20225,
-  "lat": 41.00388,
-  "approx": true
+  "lon": 29.91939,
+  "lat": 40.97712,
+  "approx": false
  },
  {
   "slug": "selimkoy",
@@ -450,9 +450,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.2204,
-  "lat": 41.15758,
-  "approx": true
+  "lon": 30.23755,
+  "lat": 40.92846,
+  "approx": false
  },
  {
   "slug": "kanatlar",
@@ -463,9 +463,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.19415,
-  "lat": 41.152,
-  "approx": true
+  "lon": 30.23852,
+  "lat": 41.04338,
+  "approx": false
  },
  {
   "slug": "yusufca",
@@ -476,9 +476,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.16502,
-  "lat": 41.08666,
-  "approx": true
+  "lon": 30.12353,
+  "lat": 41.02527,
+  "approx": false
  },
  {
   "slug": "karaagac",
@@ -489,9 +489,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.35728,
-  "lat": 41.08914,
-  "approx": true
+  "lon": 30.30947,
+  "lat": 41.14417,
+  "approx": false
  },
  {
   "slug": "akdurak",
@@ -502,9 +502,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.00316,
-  "lat": 41.02409,
-  "approx": true
+  "lon": 30.15653,
+  "lat": 41.06964,
+  "approx": false
  },
  {
   "slug": "sarigazi",
@@ -515,9 +515,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.09714,
-  "lat": 41.04776,
-  "approx": true
+  "lon": 30.24437,
+  "lat": 40.97464,
+  "approx": false
  },
  {
   "slug": "akcabeyli",
@@ -528,9 +528,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.20692,
-  "lat": 41.0914,
-  "approx": true
+  "lon": 30.27743,
+  "lat": 41.1584,
+  "approx": false
  },
  {
   "slug": "sinanlibilalli",
@@ -541,9 +541,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.24276,
-  "lat": 41.05192,
-  "approx": true
+  "lon": 30.15486,
+  "lat": 40.98394,
+  "approx": false
  },
  {
   "slug": "karli",
@@ -554,9 +554,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 29.95313,
-  "lat": 41.04562,
-  "approx": true
+  "lon": 30.23054,
+  "lat": 40.99977,
+  "approx": false
  },
  {
   "slug": "ferizli",
@@ -567,9 +567,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.02504,
-  "lat": 41.13609,
-  "approx": true
+  "lon": 30.19082,
+  "lat": 41.02025,
+  "approx": false
  },
  {
   "slug": "kubuzcu",
@@ -580,9 +580,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.00302,
-  "lat": 41.07275,
-  "approx": true
+  "lon": 29.97544,
+  "lat": 41.00747,
+  "approx": false
  },
  {
   "slug": "mancarlar",
@@ -593,9 +593,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.02499,
-  "lat": 41.04808,
-  "approx": true
+  "lon": 30.19706,
+  "lat": 41.00793,
+  "approx": false
  },
  {
   "slug": "cercili",
@@ -606,9 +606,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.08321,
-  "lat": 41.07144,
-  "approx": true
+  "lon": 30.01096,
+  "lat": 41.05837,
+  "approx": false
  },
  {
   "slug": "camkonak",
@@ -619,9 +619,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.33394,
-  "lat": 41.10807,
-  "approx": true
+  "lon": 30.28663,
+  "lat": 41.18458,
+  "approx": false
  },
  {
   "slug": "ballar",
@@ -632,9 +632,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.29589,
-  "lat": 41.11506,
-  "approx": true
+  "lon": 30.27261,
+  "lat": 41.1485,
+  "approx": false
  },
  {
   "slug": "sariahmetler",
@@ -645,9 +645,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.04242,
-  "lat": 41.11213,
-  "approx": true
+  "lon": 30.15259,
+  "lat": 40.96991,
+  "approx": false
  },
  {
   "slug": "ozbey",
@@ -658,9 +658,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.13357,
-  "lat": 41.09224,
-  "approx": true
+  "lon": 30.24656,
+  "lat": 41.09413,
+  "approx": false
  },
  {
   "slug": "selametli",
@@ -671,9 +671,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.03914,
-  "lat": 41.03059,
-  "approx": true
+  "lon": 29.94901,
+  "lat": 41.01346,
+  "approx": false
  },
  {
   "slug": "hacimazli",
@@ -684,9 +684,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.10036,
-  "lat": 41.00246,
-  "approx": true
+  "lon": 30.05,
+  "lat": 41.09829,
+  "approx": false
  },
  {
   "slug": "sullu",
@@ -697,9 +697,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.25939,
-  "lat": 41.06773,
-  "approx": true
+  "lon": 30.17228,
+  "lat": 41.04659,
+  "approx": false
  },
  {
   "slug": "antapli",
@@ -710,9 +710,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.15349,
-  "lat": 41.06962,
-  "approx": true
+  "lon": 30.01321,
+  "lat": 41.08317,
+  "approx": false
  },
  {
   "slug": "aydinlik",
@@ -723,9 +723,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.15383,
-  "lat": 41.11462,
-  "approx": true
+  "lon": 30.15242,
+  "lat": 41.07435,
+  "approx": false
  },
  {
   "slug": "hidirlar",
@@ -736,9 +736,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.29962,
-  "lat": 41.1522,
-  "approx": true
+  "lon": 30.27814,
+  "lat": 40.93255,
+  "approx": false
  },
  {
   "slug": "incecik",
@@ -749,9 +749,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 29.97051,
-  "lat": 41.07024,
-  "approx": true
+  "lon": 30.20845,
+  "lat": 41.00729,
+  "approx": false
  },
  {
   "slug": "elmacik",
@@ -762,9 +762,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.26218,
-  "lat": 41.11396,
-  "approx": true
+  "lon": 30.12839,
+  "lat": 40.93805,
+  "approx": false
  },
  {
   "slug": "cebeci",
@@ -775,9 +775,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.3904,
-  "lat": 41.09166,
-  "approx": true
+  "lon": 30.25756,
+  "lat": 41.18865,
+  "approx": false
  },
  {
   "slug": "kerpe",
@@ -788,9 +788,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.10876,
-  "lat": 41.10948,
-  "approx": true
+  "lon": 30.19574,
+  "lat": 41.15958,
+  "approx": false
  },
  {
   "slug": "orhan",
@@ -801,9 +801,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.15588,
-  "lat": 41.02793,
-  "approx": true
+  "lon": 30.14673,
+  "lat": 41.07077,
+  "approx": false
  },
  {
   "slug": "kurtyeri",
@@ -814,9 +814,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.31256,
-  "lat": 41.04608,
-  "approx": true
+  "lon": 30.23275,
+  "lat": 41.12643,
+  "approx": false
  },
  {
   "slug": "pinarli",
@@ -827,9 +827,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.16919,
-  "lat": 41.04668,
-  "approx": true
+  "lon": 29.92354,
+  "lat": 41.11871,
+  "approx": false
  },
  {
   "slug": "karadivan",
@@ -840,9 +840,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.40969,
-  "lat": 41.06678,
-  "approx": true
+  "lon": 30.02615,
+  "lat": 40.98114,
+  "approx": false
  },
  {
   "slug": "bagirganli",
@@ -853,9 +853,9 @@
   ],
   "tkgmName": "Bağirganli",
   "tkgmId": 149664,
-  "lon": 30.07542,
-  "lat": 41.1543,
-  "approx": true
+  "lon": 30.01026,
+  "lat": 41.12632,
+  "approx": false
  },
  {
   "slug": "hacilar",
@@ -866,9 +866,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.01658,
-  "lat": 41.09079,
-  "approx": true
+  "lon": 30.05684,
+  "lat": 41.0432,
+  "approx": false
  },
  {
   "slug": "babali",
@@ -879,9 +879,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.31264,
-  "lat": 41.08873,
-  "approx": true
+  "lon": 30.34389,
+  "lat": 41.18421,
+  "approx": false
  },
  {
   "slug": "cakmaklar",
@@ -892,9 +892,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.06361,
-  "lat": 41.09004,
-  "approx": true
+  "lon": 29.89024,
+  "lat": 40.97754,
+  "approx": false
  },
  {
   "slug": "beyce",
@@ -905,9 +905,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.35563,
-  "lat": 41.13695,
-  "approx": true
+  "lon": 30.06453,
+  "lat": 40.98923,
+  "approx": false
  },
  {
   "slug": "hudaverdiler",
@@ -918,9 +918,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.36864,
-  "lat": 41.10909,
-  "approx": true
+  "lon": 30.08768,
+  "lat": 40.97816,
+  "approx": false
  },
  {
   "slug": "pelitpinari",
@@ -931,9 +931,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.09511,
-  "lat": 41.13575,
-  "approx": true
+  "lon": 30.20851,
+  "lat": 40.98987,
+  "approx": false
  },
  {
   "slug": "bolu",
@@ -944,9 +944,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 29.96552,
-  "lat": 41.11175,
-  "approx": true
+  "lon": 30.06239,
+  "lat": 41.1097,
+  "approx": false
  },
  {
   "slug": "hediyeli",
@@ -957,9 +957,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.11803,
-  "lat": 41.15767,
-  "approx": true
+  "lon": 30.02972,
+  "lat": 41.05231,
+  "approx": false
  },
  {
   "slug": "calkoy",
@@ -970,9 +970,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.18492,
-  "lat": 41.06735,
-  "approx": true
+  "lon": 30.10262,
+  "lat": 41.10921,
+  "approx": false
  },
  {
   "slug": "pirceler",
@@ -983,9 +983,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.33789,
-  "lat": 41.02308,
-  "approx": true
+  "lon": 30.08645,
+  "lat": 40.8965,
+  "approx": false
  },
  {
   "slug": "kirkarmut",
@@ -996,9 +996,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.32235,
-  "lat": 41.13663,
-  "approx": true
+  "lon": 30.14286,
+  "lat": 40.99023,
+  "approx": false
  },
  {
   "slug": "yagcilar",
@@ -1009,9 +1009,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.28273,
-  "lat": 41.08942,
-  "approx": true
+  "lon": 29.8983,
+  "lat": 41.07366,
+  "approx": false
  },
  {
   "slug": "serefsungur",
@@ -1022,9 +1022,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.06026,
-  "lat": 41.13681,
-  "approx": true
+  "lon": 30.01458,
+  "lat": 40.97181,
+  "approx": false
  },
  {
   "slug": "lokmanli",
@@ -1035,9 +1035,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 29.98107,
-  "lat": 41.09042,
-  "approx": true
+  "lon": 30.1987,
+  "lat": 41.043,
+  "approx": false
  },
  {
   "slug": "cakircaali",
@@ -1048,9 +1048,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.04448,
-  "lat": 41.15837,
-  "approx": true
+  "lon": 30.11798,
+  "lat": 41.03725,
+  "approx": false
  },
  {
   "slug": "durakli",
@@ -1061,9 +1061,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.11634,
-  "lat": 41.02734,
-  "approx": true
+  "lon": 30.25862,
+  "lat": 41.10307,
+  "approx": false
  },
  {
   "slug": "haciseyh",
@@ -1074,9 +1074,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.17256,
-  "lat": 41.00601,
-  "approx": true
+  "lon": 30.00818,
+  "lat": 40.99644,
+  "approx": false
  },
  {
   "slug": "akbal",
@@ -1087,9 +1087,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.2652,
-  "lat": 41.15647,
-  "approx": true
+  "lon": 30.18641,
+  "lat": 41.05977,
+  "approx": false
  },
  {
   "slug": "avdan",
@@ -1100,9 +1100,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.27773,
-  "lat": 41.04523,
-  "approx": true
+  "lon": 29.9331,
+  "lat": 41.06775,
+  "approx": false
  },
  {
   "slug": "kaymaz",
@@ -1113,9 +1113,9 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.20529,
-  "lat": 41.13198,
-  "approx": true
+  "lon": 30.2655,
+  "lat": 40.92343,
+  "approx": false
  },
  {
   "slug": "deliveli",
@@ -1126,8 +1126,8 @@
   ],
   "tkgmName": null,
   "tkgmId": null,
-  "lon": 30.28328,
-  "lat": 41.13436,
-  "approx": true
+  "lon": 30.001,
+  "lat": 40.97538,
+  "approx": false
  }
 ]

@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { HaritaApp, type LiteListing, type LiteVillage } from "./HaritaApp";
 import { Page } from "@/components/Page";
 import { mapConfig } from "@/lib/config";
-import { activeListings, district, districtSummary, uiCategories, villages, villageStats } from "@/lib/data";
+import { activeListings, district, districtSummary, uiCategories, villageBoundaries, villages, villageStats } from "@/lib/data";
 import { listingParcelsFC, neighborsFC } from "@/lib/geojson";
 
 export const metadata: Metadata = {
@@ -43,6 +43,7 @@ export default function HaritaPage() {
           bbox={district.bbox}
           categories={uiCategories.map((c) => ({ key: c.key, label: c.label }))}
           approxVillages={villages.some((v) => v.approx)}
+          boundaries={villageBoundaries}
         />
       </Suspense>
     </Page>
