@@ -11,3 +11,4 @@ next-env.d.ts
 data/cache/
 .vercel
 .env*
+!.env.example
