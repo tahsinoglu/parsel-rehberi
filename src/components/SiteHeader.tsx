@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Logo } from "./Logo";
 import { Icon } from "./Icon";
 import { ThemeToggle } from "./ThemeToggle";
+import { UserMenu } from "./UserMenu";
 
 const NAV = [
   { href: "/harita", label: "Harita" },
@@ -67,6 +68,7 @@ export function SiteHeader() {
         </nav>
         <div className="flex items-center gap-1.5">
           <ThemeToggle />
+          <UserMenu />
           <Link href="/ilan-kontrol" transitionTypes={["nav-forward"]} className="btn btn-ink btn-sm hidden sm:inline-flex">
             İlan makul mu?
           </Link>
@@ -87,7 +89,7 @@ export function SiteHeader() {
         className={`lg:hidden overflow-hidden transition-[max-height,opacity] duration-500 ease-[var(--spring)] ${open ? "max-h-[80vh] opacity-100" : "max-h-0 opacity-0"}`}
       >
         <nav aria-label="Mobil menü" className="wrap pb-6 pt-1 flex flex-col">
-          {[...NAV, { href: "/ilan-kontrol", label: "Bu ilan makul mu?" }, { href: "/alarm", label: "Arazi alarmı" }].map((n, i) => (
+          {[...NAV, { href: "/forum", label: "Köy sohbetleri" }, { href: "/ilan-kontrol", label: "Bu ilan makul mu?" }, { href: "/hesabim", label: "Hesabım" }].map((n, i) => (
             <Link
               key={n.href}
               href={n.href}

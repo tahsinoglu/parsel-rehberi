@@ -12,6 +12,7 @@ import { FieldQuestions, SaleReport, AlarmBox, FollowButton, ShareButtons } from
 import { MapView } from "@/components/map/MapView";
 import { SectionNav } from "@/components/SectionNav";
 import { Experts } from "@/components/Experts";
+import { VillageForum } from "@/components/Forum";
 import { borderNeighbors, distances, villageAreaKm2 } from "@/lib/village-info";
 import { Icon } from "@/components/Icon";
 import { Accent } from "@/components/Underline";
@@ -123,6 +124,7 @@ export function KoyView({ koy, cat }: { koy: string; cat: CategoryKey }) {
           { id: "ilanlar", label: `İlanlar (${list.length})` },
           { id: "kunye", label: "Köy künyesi" },
           { id: "bilirkisi", label: "Köyü bilene sor" },
+          { id: "sohbet", label: "Sohbet" },
           { id: "satis", label: "Satış geçmişi" },
           { id: "saha", label: "Saha bilgisi" },
           { id: "sss", label: "SSS" },
@@ -274,6 +276,19 @@ export function KoyView({ koy, cat }: { koy: string; cat: CategoryKey }) {
           </div>
           <div className="mt-8"><Experts village={koy} villageName={v.name} /></div>
         </div>
+      </section>
+
+      {/* Köy sohbeti */}
+      <section id="sohbet" className="wrap py-16 scroll-mt-[calc(var(--header-h)+64px)]">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8" data-reveal>
+          <div className="max-w-2xl">
+            <div className="eyebrow">Köy sohbeti</div>
+            <h2 className="t-2 mt-2">{v.name} hakkında <Accent draw={false}>konuşalım</Accent></h2>
+            <p className="muted mt-3 mb-0">Sorun, bildiğinizi paylaşın. Köyü takip edenlere ve bilirkişilere bildirim gider.</p>
+          </div>
+          <FollowButton id={`koy:${koy}`} label={v.name} />
+        </div>
+        <VillageForum village={koy} villageName={v.name} />
       </section>
 
       {/* Satış geçmişi */}

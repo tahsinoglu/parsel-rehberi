@@ -8,6 +8,7 @@ import parcelsJson from "../../data/parcels.json";
 import statsJson from "../../data/village-stats.json";
 import metaJson from "../../data/meta.json";
 import boundariesJson from "../../data/village-boundaries.json";
+import manualJson from "../../data/manual-listings.json";
 import categoriesJson from "../../config/categories.json";
 import districtsJson from "../../config/districts.json";
 import type { CategoryKey, DataMeta, Listing, Parcel, Village, VillageStatRow } from "./types";
@@ -16,7 +17,26 @@ import { daysBetween } from "./format";
 
 export const meta = metaJson as DataMeta;
 export const villages = (villagesJson as unknown as Village[]).slice().sort((a, b) => a.name.localeCompare(b.name, "tr"));
-export const listings = listingsJson as unknown as Listing[];
+type ManualRow = {
+  id: string; village_slug: string; category: CategoryKey; title: string; url: string | null; price_try: number; area_m2: number; ada: string | null; parsel: string | null;
+  tapu: "mustakil" | "hisseli" | null; imar: string | null; listing_date: string; kimden: "emlakci" | "sahibi" | null; takas: boolean; features: string[]; created_at: string;
+};
+const tkgmIdOf = new Map((villagesJson as unknown as Village[]).map((v) => [v.slug, v.tkgmId]));
+/** Yönetim panelinden elle eklenen ilanlar (scripts/pull-db.ts) */
+const manualListings: Listing[] = (manualJson as unknown as ManualRow[]).map((m) => {
+  const seen = m.created_at.slice(0, 10);
+  const tk = tkgmIdOf.get(m.village_slug);
+  return {
+    id: `el-${m.id.slice(0, 8)}`, source: "kullanici", sourceId: m.id, url: m.url ?? "", title: m.title, village: m.village_slug, category: m.category,
+    areaM2: m.area_m2, priceTry: m.price_try, listingDate: m.listing_date, tapu: m.tapu, imar: m.imar, ada: m.ada, parsel: m.parsel,
+    parcelKey: tk && m.ada && m.parsel ? `${tk}-${m.ada}-${m.parsel}` : null, firstSeen: seen, lastSeen: (metaJson as DataMeta).lastScan > seen ? (metaJson as DataMeta).lastScan : seen,
+    active: true, flags: ["elle"], features: m.features ?? [], labels: m.takas ? ["TAKASLI"] : [], kimden: m.kimden,
+    history: [{ at: seen, price: m.price_try }], events: [{ type: "yeni", at: seen }],
+  };
+});
+const scraped = listingsJson as unknown as Listing[];
+// Aynı ilan hem taramada hem elle varsa taramadaki kullanılır
+export const listings = [...scraped, ...manualListings.filter((m) => !m.url || !scraped.some((s) => s.url === m.url))];
 export const parcels = parcelsJson as unknown as Parcel[];
 export const statHistory = statsJson as unknown as VillageStatRow[];
 /** Köy sınırları (OpenStreetMap, ODbL): slug → GeoJSON Polygon/MultiPolygon */

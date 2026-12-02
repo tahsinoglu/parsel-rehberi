@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "tsx scripts/pull-db.ts && next build",
     "start": "next start",
     "postinstall": "node scripts/copy-maplibre-worker.mjs",
     "typecheck": "tsc --noEmit",
@@ -12,9 +12,11 @@
     "bulten": "tsx --env-file-if-exists=.env.local scripts/bulten.ts",
     "ornek-veri": "tsx scripts/ornek-veri.ts",
     "test": "tsx --test scripts/test/*.test.ts",
-    "koy-konum": "tsx --env-file-if-exists=.env.local scripts/koy-konum.ts"
+    "koy-konum": "tsx --env-file-if-exists=.env.local scripts/koy-konum.ts",
+    "bildirim": "tsx --env-file-if-exists=.env.local scripts/bildirim.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
     "@supabase/supabase-js": "^2.120.0",
     "gray-matter": "^4.0.3",
     "maplibre-gl": "^6.20.0",

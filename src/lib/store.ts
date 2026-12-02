@@ -12,7 +12,8 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 export type Table =
   | "subscribers" | "alerts" | "field_answers" | "sale_reports" | "listing_flags" | "link_checks" | "contact_messages"
-  | "experts" | "expert_complaints" | "expert_reveals" | "expert_votes";
+  | "experts" | "expert_complaints" | "expert_reveals" | "expert_votes"
+  | "users" | "follows" | "notifications" | "posts" | "post_votes" | "post_reports" | "manual_listings" | "announcements";
 
 let sb: SupabaseClient | null | undefined;
 function supa(): SupabaseClient | null {
@@ -78,6 +79,18 @@ export async function update(t: Table, match: Record<string, unknown>, patch: Re
     Object.entries(match).every(([k, v]) => r[k] === v) ? { ...r, ...patch } : r,
   );
   writeLocalAll(t, rows);
+}
+
+export async function remove(t: Table, match: Record<string, unknown>) {
+  const s = supa();
+  if (s) {
+    let q = s.from(t).delete();
+    for (const [k, v] of Object.entries(match)) q = q.eq(k, v as string);
+    const { error } = await q;
+    if (error) throw new Error(error.message);
+    return;
+  }
+  writeLocalAll(t, readLocal<Record<string, unknown>>(t).filter((r) => !Object.entries(match).every(([k, v]) => r[k] === v)));
 }
 
 /** Onay / çıkış bağlantıları için imzalı belirteç (e-posta adresini açık taşımaz). */

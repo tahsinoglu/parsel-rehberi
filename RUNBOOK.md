@@ -24,12 +24,19 @@ npm run tara -- --ilce=kandira
 - **Hatalar:** Bir kategori tamamen hata verdiyse Emlakjet sayfa yapısı değişmiş olabilir (`scripts/emlakjet-list.ts`).
 
 ## 3. Kuyruklar (~5 dk)
-`/admin` (şifre: `ADMIN_PASSWORD`):
+`/admin` (ADMIN_EMAILS listesindeki e-postayla giriş yapın):
 - **İlan kontrol kuyruğu:** Sahibinden/diğer linkleri elle inceleyin; e-posta bırakanlara sonucu yazın, "İşlendi" deyin.
 - **İlan bildirimleri:** "Satıldı" ve "Bilgi hatalı" bildirimlerine bakın.
 - **Satış kayıtları:** Mantıklı görünenleri "Doğrula".
-- **Bilirkişi başvuruları:** Telefonla kısa bir doğrulama yapıp "Onayla". Şikayetle askıya alınanları inceleyin; haklıysa "Reddet / listeden çıkar".
+- **İlan ekle:** Emlakjet linki yapıştırın ya da Sahibinden/diğer ilanların ekran görüntüsünü sürükleyin (Ctrl/Cmd+V ile de olur); alanlar otomatik dolar, kontrol edip kaydedin. Sonra Genel → "Yeniden yayınla".
+- **Bilirkişi başvuruları:** Telefonla kısa bir doğrulama yapıp "Onayla". Onaylanınca köyü takip edenlere bildirim gider.
+- **Sohbet:** Bildirilen mesajlara bakın (3 bildirimde otomatik gizlenir). Şikayetle askıya alınanları inceleyin; haklıysa "Reddet / listeden çıkar".
 - **Bilirkişi şikayetleri:** İnceleyip "Kapat".
+
+## 3b. Bildirimler (~1 dk)
+```bash
+npm run bildirim   # takip edilen köy/parsellerdeki gelişmeler → site içi bildirim + e-posta özeti
+```
 
 ## 4. Bülten (~3 dk)
 ```bash

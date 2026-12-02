@@ -10,7 +10,7 @@
  * - İstekler arası 250–300 ms; tek çalıştırmada en fazla `budget` istek (varsayılan 300). Kalan bir sonraki çalıştırmaya.
  */
 import { jitter, readJson, writeJson } from "./lib/files";
-import { getJson } from "./lib/http";
+import { getText } from "./lib/http";
 import { edgeProbePoints, ringArea } from "./lib/geo";
 import type { Parcel } from "../src/lib/types";
 
@@ -30,9 +30,19 @@ type Feature = { type: "Feature"; geometry: { type: string; coordinates: number[
 async function call<T>(path: string, budget: Budget): Promise<T | null> {
   if (!budget.take()) throw new BudgetExhausted();
   await jitter(250, 300);
-  return getJson<T>(BASE + path);
+  const { status, text } = await getText(BASE + path, { accept: "application/json" });
+  if (/limit/i.test(text.slice(0, 200)) && !text.trim().startsWith("{")) throw new BudgetExhausted("TKGM günlük sorgu limiti doldu");
+  if (status === 404 || status === 204 || !text.trim()) return null;
+  if (status >= 400) throw new Error(`HTTP ${status} ${path}`);
+  return JSON.parse(text) as T;
 }
-export class BudgetExhausted extends Error { constructor() { super("TKGM istek bütçesi doldu"); } }
+export class BudgetExhausted extends Error { constructor(m = "TKGM istek bütçesi doldu") { super(m); } }
+
+/** Mahalle listesi: kimlik, ad ve resmî sınır */
+export async function mahalleFeatures(ilceId: number, budget: Budget) {
+  const json = await call<{ features?: { geometry: unknown; properties: { id: number; text: string } }[] }>(`idariYapi/mahalleListe/${ilceId}`, budget);
+  return (json?.features ?? []).map((f) => ({ id: Number(f.properties.id), name: String(f.properties.text), geometry: f.geometry as { type: string; coordinates: number[][][] } }));
+}
 
 /** TKGM'nin "7.616,42" gibi sayılarını okur */
 export function trNumber(v: unknown): number | null {

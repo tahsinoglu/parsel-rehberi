@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { insert, rateLimit, select } from "@/lib/store";
+import { currentUser } from "@/lib/auth";
 import { getVillage } from "@/lib/data";
 import { AVAILABILITY, RELATIONS, TOPICS, displayName, normalizePhone, type PublicExpert } from "@/lib/experts";
 
@@ -12,7 +13,7 @@ type Row = {
 export async function GET(req: Request) {
   const slug = new URL(req.url).searchParams.get("koy") ?? "";
   if (!getVillage(slug)) return NextResponse.json({ error: "Köy bulunamadı" }, { status: 404 });
-  const rows = await select<Row>("experts", { village_slug: slug, status: "onayli" });
+  const rows = (await select<Row & { paused?: boolean }>("experts", { village_slug: slug, status: "onayli" })).filter((r) => !r.paused);
   const votes = await select<{ expert_id: string }>("expert_votes");
   const out: PublicExpert[] = rows.map((r) => ({
     id: r.id, name: r.name, relation: RELATIONS[r.relation] ?? RELATIONS.diger, topics: (r.topics ?? []).map((t) => TOPICS[t]).filter(Boolean),
@@ -25,6 +26,8 @@ export async function GET(req: Request) {
 
 /** "Bu köyü biliyorum" başvurusu: yönetici onayından sonra yayına girer */
 export async function POST(req: Request) {
+  const user = await currentUser();
+  if (!user) return NextResponse.json({ error: "Başvuru için giriş yapın." }, { status: 401 });
   const ip = req.headers.get("x-forwarded-for") ?? "yerel";
   if (!rateLimit("bilirkisi:" + ip, 3, 3_600_000)) return NextResponse.json({ error: "Çok fazla başvuru. Daha sonra tekrar deneyin." }, { status: 429 });
   const b = await req.json().catch(() => ({}));
@@ -39,6 +42,8 @@ export async function POST(req: Request) {
   if (!b.consent) return NextResponse.json({ error: "Numaranızın bu sayfada paylaşılmasına açık rıza vermeniz gerekiyor." }, { status: 400 });
   await insert("experts", {
     village_slug: v.slug,
+    user_id: user.id,
+    paused: false,
     name,
     full_name: String(b.name).trim().slice(0, 80),
     phone,

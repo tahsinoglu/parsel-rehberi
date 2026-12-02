@@ -2,6 +2,8 @@
 import { ek } from "@/lib/text";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { setSession, useSession } from "./session";
 import { Icon, type IconName } from "./Icon";
 import { ErrorNote, Success, useSubmit } from "./forms";
 import { AREA_BUCKETS, PRICE_BUCKETS } from "@/lib/questions";
@@ -198,23 +200,24 @@ export function AlarmBox({ village, villageName, title }: { village?: string; vi
   );
 }
 
-/** Takip listesi (kayıtsız, localStorage) */
+/** Takip: giriş yapmış kullanıcıda sunucuya kaydedilir; değilse giriş sayfasına yönlendirir (girişten sonra takibe alınır). */
 export function FollowButton({ id, label }: { id: string; label: string }) {
-  const [on, setOn] = useState(false);
-  useEffect(() => {
-    try { setOn((JSON.parse(localStorage.getItem("takip") ?? "[]") as string[]).includes(id)); } catch {}
-  }, [id]);
-  function toggle() {
-    try {
-      const arr = JSON.parse(localStorage.getItem("takip") ?? "[]") as string[];
-      const next = on ? arr.filter((x) => x !== id) : [...arr, id];
-      localStorage.setItem("takip", JSON.stringify(next));
-      localStorage.setItem(`takip:${id}`, label);
-    } catch {}
-    setOn(!on);
+  const session = useSession();
+  const router = useRouter();
+  const path = usePathname();
+  const on = !!session?.follows.includes(id);
+  const [busy, setBusy] = useState(false);
+  async function toggle() {
+    if (!session?.user) return router.push(`/giris?next=${encodeURIComponent(path)}&takip=${id}`);
+    setBusy(true);
+    const next = on ? session.follows.filter((x) => x !== id) : [...session.follows, id];
+    setSession({ ...session, follows: next });
+    const r = await fetch("/api/takip", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ target: id }) });
+    if (!r.ok) setSession(session);
+    setBusy(false);
   }
   return (
-    <button type="button" onClick={toggle} aria-pressed={on} className={`btn btn-sm ${on ? "btn-ink" : "btn-line"}`}>
+    <button type="button" onClick={toggle} disabled={busy} aria-pressed={on} title={on ? `${label} takipte: gelişmeler bildirim olarak gelir` : `${label} için bildirim al`} className={`btn btn-sm ${on ? "btn-ink" : "btn-line"}`}>
       <Icon name="star" className={`transition-transform duration-500 ease-[var(--spring)] ${on ? "scale-110 rotate-[72deg]" : ""}`} />
       {on ? "Takipte" : "Takip et"}
     </button>

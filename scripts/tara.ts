@@ -13,7 +13,7 @@ import { args, jitter, readJson, today, writeJson, writeText } from "./lib/files
 import { requests } from "./lib/http";
 import { scanCategory, type RawListing } from "./emlakjet-list";
 import { fetchDetail } from "./emlakjet-detail";
-import { Budget, BudgetExhausted, ParcelStore, fillNeighbors, getParcel, mahalleList } from "./tkgm";
+import { Budget, BudgetExhausted, ParcelStore, fillNeighbors, getParcel, mahalleFeatures } from "./tkgm";
 import { mergeScan, updateVillageStats, writeSnapshot, type Seen } from "./snapshot";
 import { slugify, villageKeys, trUpperFirst } from "../src/lib/text";
 import type { CategoryKey, DataMeta, Listing, Village } from "../src/lib/types";
@@ -43,18 +43,23 @@ async function main() {
   const budget = new Budget(Number(a["tkgm-limit"] ?? 300));
   const useTkgm = a.tkgm !== "hayir";
   const errors: string[] = [];
+  let tkgmBoundaries: { id: number; name: string; geometry: { type: string; coordinates: number[][][] } }[] = [];
 
   // 1) Mahalle listesi (TKGM) → köy kayıtları
   if (useTkgm) {
     try {
-      const mah = await mahalleList(district.tkgmIlceId, budget);
+      const mah = await mahalleFeatures(district.tkgmIlceId, budget);
       log(`  TKGM: ${mah.length} mahalle`);
+      tkgmBoundaries = mah;
       const byTkgm = new Map(villages.filter((v) => v.tkgmId).map((v) => [v.tkgmId!, v]));
       const byKey = new Map<string, Village>();
       for (const v of villages) for (const k of [...villageKeys(v.name), ...v.emlakjetNames.flatMap(villageKeys)]) byKey.set(k, v);
       for (const m of mah) {
         const existing = byTkgm.get(m.id) ?? villageKeys(m.name).map((k) => byKey.get(k)).find(Boolean);
         if (existing) { existing.tkgmId = m.id; existing.tkgmName = m.name; continue; }
+        const viaAlias = Object.entries(aliases).find(([, tk]) => villageKeys(tk).includes(villageKeys(m.name)[0]));
+        const aliased = viaAlias ? villageKeys(viaAlias[0]).map((k) => byKey.get(k)).find(Boolean) : undefined;
+        if (aliased) { aliased.tkgmId = m.id; aliased.tkgmName = m.name; continue; }
         const name = titleCaseTr(m.name);
         villages.push({ slug: slugify(name), name, district: ilce, emlakjetNames: [], tkgmName: m.name, tkgmId: m.id, lat: district.center[1], lon: district.center[0], approx: true });
       }
@@ -158,10 +163,17 @@ async function main() {
         if (p && !p.neighbors.length) await fillNeighbors(store, p, budget);
       }
     } catch (e) {
-      if (e instanceof BudgetExhausted) log(`  TKGM bütçesi doldu (${budget.max}); kalanlar bir sonraki çalıştırmada.`);
+      if (e instanceof BudgetExhausted) { log(`  ${e.message}; kalanlar bir sonraki çalıştırmada.`); errors.push(e.message); }
       else errors.push(`TKGM: ${(e as Error).message}`);
     }
     store.save();
+  }
+
+  // Parsel sınırı henüz alınamasa da ada/parseli bilinen ilanlara kalıcı anahtar ver (parsel sayfası + yeniden ilana çıkma tespiti)
+  for (const s of seen) {
+    if (s.parcelKey || !s.ada || !s.parsel) continue;
+    const v = villages.find((x) => x.slug === s.village);
+    if (v?.tkgmId) s.parcelKey = `${v.tkgmId}-${s.ada}-${s.parsel}`;
   }
 
   // 5) Geçmiş, olaylar, istatistik
@@ -179,6 +191,22 @@ async function main() {
   }
   villages = villages.filter((v, i, arr) => arr.findIndex((x) => x.slug === v.slug) === i);
 
+  // Resmî köy sınırları (TKGM) ve sınırı olan yaklaşık konumlu köylerin merkezi
+  if (tkgmBoundaries.length) {
+    const prev = readJson<Record<string, unknown>>("data/village-boundaries.json", {});
+    for (const m of tkgmBoundaries) {
+      const v = villages.find((x) => x.tkgmId === m.id);
+      if (!v || !m.geometry) continue;
+      prev[v.slug] = m.geometry;
+      if (v.approx) {
+        const ring = (m.geometry.type === "Polygon" ? m.geometry.coordinates[0] : (m.geometry.coordinates as unknown as number[][][][])[0][0]) as number[][];
+        v.lon = +(ring.reduce((a, p) => a + p[0], 0) / ring.length).toFixed(5);
+        v.lat = +(ring.reduce((a, p) => a + p[1], 0) / ring.length).toFixed(5);
+        v.approx = false;
+      }
+    }
+    writeJson("data/village-boundaries.json", prev, false);
+  }
   writeJson("data/villages.json", villages);
   writeJson("data/listings.json", listings, false);
   writeSnapshot(listings, scanDate);

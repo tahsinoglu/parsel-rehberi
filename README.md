@@ -22,6 +22,7 @@ Anahtarsız da çalışır: örnek veri, Esri uydu altlığı (yalnızca gelişt
 | `npm run build` / `npm start` | Üretim derlemesi |
 | `npm test` | Veri hattı ve kural motoru testleri |
 | `npm run tara -- --ilce=kandira` | Haftalık tarama + kontrol raporu (`reports/`) |
+| `npm run bildirim` | Takipçilere haftalık gelişme bildirimi |
 | `npm run bulten [-- --gonder]` | Haftalık bülten (md, WhatsApp metni, Instagram görseli) |
 | `npm run koy-konum` | Köylerin gerçek merkezi ve sınırı (OpenStreetMap) |
 | `npm run ornek-veri` | Seed'den örnek ilan/parsel üretir (yalnızca geliştirme) |
@@ -38,7 +39,9 @@ Tamamı `.env.example` içinde açıklamalı. Önemlileri:
 | `SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY` | Katkılar ve abonelikler |
 | `RESEND_API_KEY` / `MAIL_FROM` | E-posta |
 | `TOKEN_SECRET` | Onay/çıkış bağlantılarının imzası |
-| `ADMIN_PASSWORD` | `/admin` paneli |
+| `ADMIN_EMAILS` | Yönetici e-postaları (`/admin`) |
+| `ANTHROPIC_API_KEY` | Panelde ekran görüntüsünden ilan okuma |
+| `VERCEL_DEPLOY_HOOK_URL` | Panelden "Yeniden yayınla" |
 | `SPONSORS_ENABLED` | Sponsorlu alanlar (varsayılan `false`) |
 
 ## Veritabanı

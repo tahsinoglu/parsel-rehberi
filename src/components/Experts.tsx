@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "./Icon";
 import { ErrorNote, Success, useSubmit } from "./forms";
+import { useSession } from "./session";
 import { AVAILABILITY, COMPLAINT_REASONS, RELATIONS, TOPICS, type PublicExpert } from "@/lib/experts";
 
 /** Erişilebilir, animasyonlu modal (native <dialog>) */
@@ -149,13 +150,18 @@ function ReportModal({ open, onClose, expertId, name }: { open: boolean; onClose
 
 /** "Bu köyü biliyorum, bana ücretsiz danışabilirler" başvuru formu */
 export function ExpertApply({ village, villageName, compact = false }: { village: string; villageName: string; compact?: boolean }) {
+  const session = useSession();
   const [open, setOpen] = useState(false);
   const { state, submit } = useSubmit("/api/bilirkisi");
   const [f, setF] = useState({ name: "", phone: "", whatsapp: true, relation: "", topics: [] as string[], available: "", note: "", pledge: false, consent: false });
   const toggle = (t: string) => setF({ ...f, topics: f.topics.includes(t) ? f.topics.filter((x) => x !== t) : [...f.topics, t] });
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className={`btn ${compact ? "btn-line btn-sm" : "btn-accent"} !whitespace-normal text-left max-sm:w-full`}>
+      <button
+        type="button"
+        onClick={() => (session && !session.user ? (location.href = `/giris?next=${encodeURIComponent(location.pathname + "#bilirkisi")}`) : setOpen(true))}
+        className={`btn ${compact ? "btn-line btn-sm" : "btn-accent"} !whitespace-normal text-left max-sm:w-full`}
+      >
         <Icon name="pen" /> Bu köyü biliyorum, bana danışabilirler
       </button>
       <Modal open={open} onClose={() => setOpen(false)} title={`${villageName} için gönüllü bilirkişi olun`}>
