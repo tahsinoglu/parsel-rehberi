@@ -7,4 +7,4 @@ En dikkat çeken:
 • Bağırganlı 2.629 m², 4.200.000 TL — köy ortalamasının %74 altında
 
 Haftanın köyü: Kocakaymaz (986 TL/m²)
-Hepsi: https://parselrehberi.com/bulten/2026-49
+Hepsi: https://parsel-rehberi.vercel.app/bulten/2026-49

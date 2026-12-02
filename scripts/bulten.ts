@@ -15,7 +15,7 @@ import { dateTr, durationTr, m2, num, ppm2, tl } from "../src/lib/format";
 import { daysBetween } from "../src/lib/format";
 
 const a = args();
-const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://parselrehberi.com";
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://parsel-rehberi.vercel.app";
 
 function isoWeek(iso: string) {
   const d = new Date(iso + "T12:00:00Z");
