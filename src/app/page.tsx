@@ -76,7 +76,7 @@ export default function Home() {
               <Link href={`/parsel/${showcase.parcelKey}`} transitionTypes={["nav-forward"]} className="card block p-6 no-underline shadow-[var(--sh-float)] rotate-[1.2deg] hover:rotate-0 transition-transform duration-700 ease-[var(--spring)]">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <div className="eyebrow">Örnek parsel kartı</div>
+                    <div className="eyebrow">Parsel kartı</div>
                     <div className="mt-2 text-[22px] font-extrabold tracking-tight">{showcase.villageName} {showcase.ada}/{showcase.parsel}</div>
                     <div className="small muted font-semibold">{m2(showcase.areaM2)} · {showcaseParcel?.nitelik ?? showcase.imar ?? "Tarla"}</div>
                   </div>

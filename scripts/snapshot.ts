@@ -22,7 +22,9 @@ export function mergeScan(existing: Listing[], seen: Seen[], scanDate: string, s
     const old = byId.get(s.id);
     if (!old) {
       const { seenAt, ...rest } = s;
-      const l: Listing = { ...rest, firstSeen: seenAt, lastSeen: seenAt, active: true, missCount: 0, history: [{ at: seenAt, price: s.priceTry }], events: [{ type: "yeni", at: seenAt }] };
+      // İlk kez görülen ilanda başlangıç = ilanın yayın tarihi (daha eskiyse); "kaç gündür satışta" doğru olsun
+      const start = /^\d{4}-\d{2}-\d{2}$/.test(s.listingDate) && s.listingDate < seenAt ? s.listingDate : seenAt;
+      const l: Listing = { ...rest, firstSeen: start, lastSeen: seenAt, active: true, missCount: 0, history: [{ at: start, price: s.priceTry }], events: [{ type: "yeni", at: start }] };
       // Aynı parsel daha önce başka ilan numarasıyla görüldüyse
       if (l.parcelKey && existing.some((x) => x.parcelKey === l.parcelKey && x.id !== l.id)) {
         l.events = [{ type: "yeniden_ilana_cikti", at: seenAt }];

@@ -101,6 +101,10 @@ async function main() {
       errors.push(`Liste taraması (${c.key}) hata: ${(e as Error).message}`);
     }
   }
+  // Emlakjet'in "arsa" listesi tarla ve bağ-bahçeyi de içerir: aynı ilan için ilk (daha özel) kategori kalır
+  const firstById = new Map<string, RawListing>();
+  for (const r of raws) if (!firstById.has(r.sourceId)) firstById.set(r.sourceId, r);
+  raws.splice(0, raws.length, ...firstById.values());
   const bad = raws.filter((r) => !r.villageRaw || !r.areaM2 || !r.priceTry);
   const good = raws.filter((r) => r.villageRaw && r.areaM2 && r.priceTry);
 
