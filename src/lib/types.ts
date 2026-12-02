@@ -39,6 +39,11 @@ export type Listing = {
   active: boolean;
   missCount?: number; // art arda görülmediği tarama sayısı
   flags: string[];
+  /** İlan kartındaki altyapı/konum özellikleri (ör. "Parselli", "Elektrik Hattı") */
+  features?: string[];
+  /** İlan kartı etiketleri (ör. "TAKASLI", "YOLA YAKIN") */
+  labels?: string[];
+  kimden?: "emlakci" | "sahibi" | null;
   history: { at: string; price: number }[];
   events: ListingEvent[];
   detailFetchedAt?: string | null;

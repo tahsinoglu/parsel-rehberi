@@ -16,7 +16,7 @@ export default function KatkiPage() {
         <div className="eyebrow anim-up">Saha bilgisi</div>
         <h1 className="t-1 mt-3 anim-up" style={{ animationDelay: ".06s" }}>Bildiğiniz bir şey mi var? <Accent>Tek tık</Accent> yeter.</h1>
         <p className="lead mt-4 anim-up" style={{ animationDelay: ".12s" }}>
-          Hangi köyü biliyorsunuz? Seçin; yol, elektrik, su ve internet sorularını cevaplayın ya da o köyde aldığınız arazinin fiyat aralığını isimsiz paylaşın.
+          Hangi köyü biliyorsunuz? Seçin; köyün gönüllü bilirkişisi olun, yol, elektrik, su ve internet sorularını cevaplayın ya da o köyde aldığınız arazinin fiyat aralığını isimsiz paylaşın.
         </p>
         <div className="mt-8 anim-up" style={{ animationDelay: ".18s" }}>
           <KatkiPicker villages={searchIndex()} />

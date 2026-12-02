@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ek } from "@/lib/text";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
@@ -9,12 +10,15 @@ import { ListingCard } from "@/components/ListingCard";
 import { Faq, JsonLd } from "@/components/Faq";
 import { FieldQuestions, SaleReport, AlarmBox, FollowButton, ShareButtons } from "@/components/contrib";
 import { MapView } from "@/components/map/MapView";
+import { SectionNav } from "@/components/SectionNav";
+import { Experts } from "@/components/Experts";
+import { borderNeighbors, distances, villageAreaKm2 } from "@/lib/village-info";
 import { Icon } from "@/components/Icon";
 import { Accent } from "@/components/Underline";
 import {
-  districtSummary, getParcel, getVillage, villageBoundaries, isSample, listingsForVillage, meta, uiCategories, villages, villageStats, categoryLabel,
+  districtSummary, getParcel, getVillage, villageBoundaries, removedListings, relistedInVillage, isSample, listingsForVillage, meta, uiCategories, villages, villageStats, categoryLabel,
 } from "@/lib/data";
-import { durationPlain, monthYear, num, pct, ppm2, dateTr } from "@/lib/format";
+import { daysBetween, durationPlain, m2, monthYear, num, pct, ppm2, dateTr, tlShort } from "@/lib/format";
 import { FIELD_QUESTIONS } from "@/lib/questions";
 import { mapConfig, siteConfig } from "@/lib/config";
 import { listingParcelsFC, neighborsFC } from "@/lib/geojson";
@@ -23,17 +27,17 @@ import type { CategoryKey } from "@/lib/types";
 export function faqFor(name: string, s: ReturnType<typeof villageStats>) {
   return [
     {
-      q: `${name}’da tarlanın m² fiyatı ne kadar?`,
+      q: `${ek(name, "da")} tarlanın m² fiyatı ne kadar?`,
       a: s.enough
-        ? `${dateTr(meta.lastScan)} itibarıyla ${name}’daki ${s.activeCount} aktif tarla ilanının medyan fiyatı ${num(s.summary!.median)} TL/m². İlanların yarısı ${num(s.summary!.p25)}–${num(s.summary!.p75)} TL/m² aralığında. Bunlar pazarlık öncesi istenen fiyatlardır.`
-        : `${name}’da şu an özet çıkaracak kadar ilan yok (en az 3 ilan gerekiyor). Yeni ilan çıktığında haber almak için alarm kurabilirsiniz.`,
+        ? `${dateTr(meta.lastScan)} itibarıyla ${ek(name, "daki")} ${s.activeCount} aktif tarla ilanının medyan fiyatı ${num(s.summary!.median)} TL/m². İlanların yarısı ${num(s.summary!.p25)}–${num(s.summary!.p75)} TL/m² aralığında. Bunlar pazarlık öncesi istenen fiyatlardır.`
+        : `${ek(name, "da")} şu an özet çıkaracak kadar ilan yok (en az 3 ilan gerekiyor). Yeni ilan çıktığında haber almak için alarm kurabilirsiniz.`,
     },
     {
       q: "Bu fiyatlar konut imarlı arsa fiyatı mı?",
       a: "Hayır. Bu sayfadaki fiyatlar tarla ilanlarıdır; konut imarlı arsa fiyatlarıyla karıştırmayın. İmarlı arsa genellikle birkaç kat daha pahalıdır.",
     },
     {
-      q: `${name}’da tarlaya ev yapılır mı?`,
+      q: `${ek(name, "da")} tarlaya ev yapılır mı?`,
       a: "Tarım arazisine yapı izni; parselin niteliğine, büyüklüğüne ve köy yerleşik alanı içinde olup olmamasına bağlıdır. “Bu arazide ne yapabilirim?” testi genel bir fikir verir; kesin bilgi için Kandıra İlçe Tarım ve Orman Müdürlüğü’ne ve belediyeye danışın.",
     },
     {
@@ -62,7 +66,11 @@ export function KoyView({ koy, cat }: { koy: string; cat: CategoryKey }) {
     ...s.history.map((h) => ({ period: h.period, median: h.median, n: h.activeCount })),
     ...(s.history.some((h) => h.period === meta.lastScan.slice(0, 7)) ? [] : [{ period: meta.lastScan.slice(0, 7), median: s.summary?.median ?? null, n: s.activeCount }]),
   ];
-  const neighborsOf = villages.filter((x) => x.slug !== koy).map((x) => ({ x, d: Math.hypot(x.lat - v.lat, x.lon - v.lon) })).sort((a, b) => a.d - b.d).slice(0, 6);
+  const nbs = borderNeighbors(koy);
+  const area = villageAreaKm2(koy);
+  const dists = distances(koy);
+  const removed = removedListings(koy, cat);
+  const relisted = relistedInVillage(koy, cat);
 
   return (
     <Page>
@@ -109,8 +117,20 @@ export function KoyView({ koy, cat }: { koy: string; cat: CategoryKey }) {
         </div>
       </section>
 
+      <SectionNav
+        items={[
+          { id: "ozet", label: "Özet" },
+          { id: "ilanlar", label: `İlanlar (${list.length})` },
+          { id: "kunye", label: "Köy künyesi" },
+          { id: "bilirkisi", label: "Köyü bilene sor" },
+          { id: "satis", label: "Satış geçmişi" },
+          { id: "saha", label: "Saha bilgisi" },
+          { id: "sss", label: "SSS" },
+        ]}
+      />
+
       {/* Özet + harita */}
-      <section className="wrap py-10 grid gap-6 lg:grid-cols-[1.05fr_1fr]">
+      <section id="ozet" className="wrap py-10 grid gap-6 lg:grid-cols-[1.05fr_1fr] scroll-mt-[calc(var(--header-h)+64px)]">
         <div className="grid grid-cols-2 gap-3 content-start">
           <Stat
             accent
@@ -130,7 +150,7 @@ export function KoyView({ koy, cat }: { koy: string; cat: CategoryKey }) {
           />
           {!s.enough && (
             <div className="col-span-2">
-              <AlarmBox village={koy} villageName={v.name} title={`${v.name}’da yeterli ilan yok, haber vermemizi ister misiniz?`} />
+              <AlarmBox village={koy} villageName={v.name} title={`${ek(v.name, "da")} yeterli ilan yok, haber vermemizi ister misiniz?`} />
             </div>
           )}
         </div>
@@ -151,26 +171,20 @@ export function KoyView({ koy, cat }: { koy: string; cat: CategoryKey }) {
         </div>
       </section>
 
-      {/* Trend */}
-      <section className="wrap pb-6">
-        <div className="card card-pad grid gap-6 md:grid-cols-[280px_1fr] md:items-center">
-          <div>
-            <div className="eyebrow">Son 12 ay</div>
-            <h2 className="t-3 mt-2">Medyan m² fiyatı</h2>
-            <p className="small muted mt-2 mb-0">Yalnızca gerçekleşen ilan fiyatları; tahmin yapmıyoruz.</p>
-          </div>
-          <TrendChart points={trendPoints} />
-        </div>
-      </section>
-
       {/* İlanlar */}
-      <section className="wrap py-12">
+      <section id="ilanlar" className="wrap py-12 scroll-mt-[calc(var(--header-h)+64px)]">
         <div className="flex items-end justify-between gap-4" data-reveal>
           <div>
             <div className="eyebrow">Aktif ilanlar</div>
             <h2 className="t-2 mt-2">{list.length ? `${list.length} ${categoryLabel(cat).toLocaleLowerCase("tr-TR")} ilanı` : "Bu köyde henüz ilan yok"}</h2>
+            {list.length > 0 && (
+              <p className="small muted mt-2 mb-0">
+                {list.filter((l) => l.kimden === "sahibi").length} sahibinden · {list.filter((l) => l.kimden === "emlakci").length} emlakçıdan
+                {list.some((l) => l.labels?.includes("TAKASLI")) ? ` · ${list.filter((l) => l.labels?.includes("TAKASLI")).length} takaslı` : ""}
+              </p>
+            )}
           </div>
-          {list.length > 0 && <Link href={`/harita?koy=${koy}`} transitionTypes={["nav-forward"]} className="link-arrow small">Haritada gör <Icon name="arrow" /></Link>}
+          {list.length > 0 && <Link href={`/harita?koy=${koy}`} transitionTypes={["nav-forward"]} className="link-arrow small">Haritada filtrele <Icon name="arrow" /></Link>}
         </div>
         {list.length ? (
           <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -185,8 +199,127 @@ export function KoyView({ koy, cat }: { koy: string; cat: CategoryKey }) {
         )}
       </section>
 
+      {/* Köy künyesi */}
+      <section id="kunye" className="border-t border-line scroll-mt-[calc(var(--header-h)+64px)]">
+        <div className="wrap py-16 grid gap-10 lg:grid-cols-[1fr_1.1fr]">
+          <div data-reveal>
+            <div className="eyebrow">Köy künyesi</div>
+            <h2 className="t-2 mt-2">{ek(v.name, "ı")} <Accent draw={false}>tanıyın</Accent></h2>
+            <dl className="mt-6 m-0 divide-y divide-[var(--line)] border-y border-line">
+              {area != null && (
+                <div className="flex items-center justify-between gap-4 py-3.5">
+                  <dt className="muted font-semibold flex items-center gap-2"><Icon name="ruler" size={17} /> Köy sınırı içindeki alan</dt>
+                  <dd className="m-0 font-extrabold tabular nowrap">{num(area, 1)} km² <span className="tiny muted font-semibold">({num(area * 1000)} dönüm)</span></dd>
+                </div>
+              )}
+              {dists.map((d) => (
+                <div key={d.key} className="flex items-center justify-between gap-4 py-3.5">
+                  <dt className="muted font-semibold flex items-center gap-2"><Icon name="pin" size={17} /> {d.label}</dt>
+                  <dd className="m-0 font-extrabold tabular nowrap">{num(d.km)} km</dd>
+                </div>
+              ))}
+              <div className="flex items-center justify-between gap-4 py-3.5">
+                <dt className="muted font-semibold flex items-center gap-2"><Icon name="grid" size={17} /> Sınır komşuları</dt>
+                <dd className="m-0 font-bold text-right">{nbs.length} köy</dd>
+              </div>
+            </dl>
+            <p className="tiny muted mt-3">Uzaklıklar kuş uçuşudur; yol mesafesi genelde %30–60 daha fazladır. Köy sınırı: OpenStreetMap katkıcıları (ODbL).</p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              <ShareButtons url={url} text={`${v.name} (Kandıra) tarla fiyatları ve köy bilgisi:`} />
+            </div>
+          </div>
+          <div data-reveal style={{ ["--d" as string]: "80ms" }}>
+            <h3 className="t-3">Komşu köylerle fiyat kıyası</h3>
+            <p className="small muted mt-1 mb-4">Sınırı {v.name} ile birleşen köylerin medyan tarla fiyatı.</p>
+            <ul className="list-none m-0 p-0 space-y-2">
+              {[{ slug: koy, self: true }, ...nbs.map((x) => ({ slug: x, self: false }))].map(({ slug, self }) => {
+                const xs = villageStats(slug, cat);
+                const xv = getVillage(slug)!;
+                const med = xs.enough ? xs.summary!.median : null;
+                const maxMed = Math.max(...[koy, ...nbs].map((x) => villageStats(x, cat).summary?.median ?? 0), 1);
+                const diff = med && s.enough && !self ? med / s.summary!.median - 1 : null;
+                const inner = (
+                  <>
+                    <span className={`w-[118px] shrink-0 truncate ${self ? "font-extrabold" : "font-bold"}`}>{xv.name}</span>
+                    <span className="flex-1 h-2.5 rounded-full bg-soft overflow-hidden">
+                      <span className="block h-full rounded-full transition-[width] duration-1000 ease-[var(--spring)]" style={{ width: med ? `${(med / maxMed) * 100}%` : "0%", background: self ? "var(--accent)" : "var(--line-2)" }} />
+                    </span>
+                    <span className="w-[86px] text-right small font-extrabold tabular nowrap">{med ? num(med) : <span className="tiny muted font-semibold">{xs.activeCount} ilan</span>}</span>
+                    <span className={`w-[52px] text-right tiny font-bold tabular ${diff == null ? "muted" : diff < 0 ? "text-[var(--g-ink)]" : "text-[var(--r-ink)]"}`}>{diff == null ? (self ? "bu köy" : "") : `${diff > 0 ? "+" : "−"}%${Math.abs(Math.round(diff * 100))}`}</span>
+                  </>
+                );
+                return (
+                  <li key={slug}>
+                    {self ? (
+                      <div className="flex items-center gap-3 px-3 py-2.5 rounded-[12px] bg-[var(--accent-soft)]">{inner}</div>
+                    ) : (
+                      <Link href={`/kocaeli/kandira/${slug}`} transitionTypes={["nav-forward"]} className="flex items-center gap-3 px-3 py-2.5 rounded-[12px] no-underline hover:bg-soft transition-colors">{inner}</Link>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="tiny muted mt-3">TL/m², aktif ilanların medyanı. Yüzde: {ek(v.name, "a")} göre fark.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Bilirkişiler */}
+      <section id="bilirkisi" className="bg-[color-mix(in_srgb,var(--accent-soft)_70%,var(--bg))] border-y border-line scroll-mt-[calc(var(--header-h)+64px)]">
+        <div className="wrap py-16">
+          <div className="max-w-2xl" data-reveal>
+            <div className="eyebrow">Ücretsiz danışma</div>
+            <h2 className="t-2 mt-2">Köyü bilene <Accent draw={false}>sorun</Accent></h2>
+            <p className="muted mt-3">Köyde yaşayan ya da köyü iyi tanıyan gönüllüler; yol kışın kapanır mı, su nereden gelir, hangi mevki sel alır gibi sorularınızı ücretsiz cevaplar. Emlakçı değiller, satış yapmazlar.</p>
+          </div>
+          <div className="mt-8"><Experts village={koy} villageName={v.name} /></div>
+        </div>
+      </section>
+
+      {/* Satış geçmişi */}
+      <section id="satis" className="wrap py-16 scroll-mt-[calc(var(--header-h)+64px)]">
+        <div className="max-w-2xl" data-reveal>
+          <div className="eyebrow">Ne zaman, kaça?</div>
+          <h2 className="t-2 mt-2">Fiyat ve satış geçmişi</h2>
+          <p className="muted mt-3">İlan fiyatı istenen fiyattır. Gerçeğe yaklaşmak için üç şeye bakıyoruz: zaman içinde medyan, ilandan kalkan ilanların son fiyatı ve köyde arazi alanların isimsiz bildirdiği fiyat aralığı.</p>
+        </div>
+        <div className="mt-8 grid gap-4 lg:grid-cols-[1.2fr_1fr]">
+          <div className="card card-pad">
+            <h3 className="t-3">Medyan m² fiyatı, son 12 ay</h3>
+            <p className="tiny muted mt-1 mb-4">Yalnızca gerçekleşen ilan fiyatları; tahmin yok.</p>
+            <TrendChart points={trendPoints} />
+          </div>
+          <div className="card card-pad">
+            <h3 className="t-3">İlandan kalkanlar</h3>
+            <p className="tiny muted mt-1 mb-4">İki taramada üst üste görünmeyen ilanlar. Satılmış olabilir, sahibi vazgeçmiş de olabilir.</p>
+            {removed.length ? (
+              <ul className="list-none m-0 p-0 divide-y divide-[var(--line)]">
+                {removed.slice(0, 6).map((l) => (
+                  <li key={l.id} className="py-3 flex items-center justify-between gap-3">
+                    <span className="min-w-0">
+                      <span className="block font-bold tabular">{m2(l.areaM2)} · {tlShort(l.priceTry)}</span>
+                      <span className="block tiny muted">{durationPlain(daysBetween(l.firstSeen, l.lastSeen))} ilanda kaldı · {dateTr(l.lastSeen)}</span>
+                    </span>
+                    <span className="font-extrabold tabular nowrap">{ppm2(l.ppm2)}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="small muted m-0">Henüz ilandan kalkan ilan kaydı yok. Haftalık taramalar biriktikçe burada görünecek.</p>
+            )}
+            {relisted.length > 0 && (
+              <p className="small mt-4 mb-0 rounded-[12px] bg-soft p-3"><b>{relisted.length} ilan</b> daha önce de ilana çıkmış; satılmadan geri gelmiş. Kartlarında “2. kez ilanda” yazar.</p>
+            )}
+          </div>
+        </div>
+        <div className="mt-10">
+          <h3 className="t-3 mb-5" data-reveal>Bu köyde arazi aldınız mı? <span className="serif-accent text-accent-ink font-semibold">Veren alır.</span></h3>
+          <SaleReport village={koy} villageName={v.name} />
+        </div>
+      </section>
+
       {/* Saha bilgisi */}
-      <section id="saha" className="bg-soft border-y border-line">
+      <section id="saha" className="bg-soft border-y border-line scroll-mt-[calc(var(--header-h)+64px)]">
         <div className="wrap py-16">
           <div className="max-w-2xl" data-reveal>
             <div className="eyebrow">Saha bilgisi · köyü bilenlerden</div>
@@ -197,43 +330,17 @@ export function KoyView({ koy, cat }: { koy: string; cat: CategoryKey }) {
         </div>
       </section>
 
-      <section id="satis" className="wrap py-16">
-        <div className="eyebrow" data-reveal>Veren alır</div>
-        <h2 className="t-2 mt-2 mb-8" data-reveal>Bu köyde arazi aldınız mı?</h2>
-        <SaleReport village={koy} villageName={v.name} />
-      </section>
-
-      {/* SSS + yakın köyler */}
-      <section className="wrap pb-20 grid gap-12 lg:grid-cols-[1.4fr_1fr]">
-        <div>
+      {/* SSS */}
+      <section id="sss" className="wrap py-16 pb-20 scroll-mt-[calc(var(--header-h)+64px)]">
+        <div className="max-w-3xl">
           <h2 className="t-2 mb-4">Sık sorulanlar</h2>
           <Faq items={faq} />
           <div className="mt-6 flex flex-wrap gap-2">
             <Link href="/ne-yapabilirim" className="btn btn-line btn-sm">Bu arazide ne yapabilirim?</Link>
             <Link href="/rehber/hobi-bahcesi-kontrol-listesi" className="btn btn-line btn-sm">Tarla alırken kontrol listesi</Link>
           </div>
+          {isSample && <p className="tiny muted mt-6">Bu sayfadaki ilanlar örnek veridir; köy özeti 2 Aralık 2026 taramasından, köy sınırı OpenStreetMap’ten gelir.</p>}
         </div>
-        <aside>
-          <h2 className="t-3 mb-4">Yakındaki köyler{v.approx ? " (yaklaşık)" : ""}</h2>
-          <ul className="list-none m-0 p-0 space-y-2">
-            {neighborsOf.map(({ x }) => {
-              const xs = villageStats(x.slug, cat);
-              return (
-                <li key={x.slug}>
-                  <Link href={`/kocaeli/kandira/${x.slug}`} transitionTypes={["nav-forward"]} className="card card-hover flex items-center justify-between px-4 py-3 no-underline">
-                    <span className="font-bold">{x.name}</span>
-                    <span className="small muted tabular">{xs.enough ? ppm2(xs.summary!.median) : `${xs.activeCount} ilan`}</span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-          <div className="mt-8">
-            <div className="tiny font-bold muted mb-2">Bu sayfayı paylaşın</div>
-            <ShareButtons url={url} text={`${v.name} (Kandıra) tarla fiyatları:`} />
-          </div>
-          {isSample && <p className="tiny muted mt-6">Bu sayfadaki ilanlar örnek veridir; köy özeti 2 Aralık 2026 taramasından gelir.</p>}
-        </aside>
       </section>
     </Page>
   );

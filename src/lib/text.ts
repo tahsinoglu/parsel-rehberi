@@ -37,3 +37,26 @@ export function villageKeys(s: string): string[] {
 export function trUpperFirst(s: string): string {
   return s.charAt(0).toLocaleUpperCase("tr-TR") + s.slice(1);
 }
+
+/**
+ * Özel isme ünlü uyumuna göre ek: ek("Sepetçi", "da") → "Sepetçi’de", ek("Akdurak", "da") → "Akdurak’ta".
+ * Türler: "da" (bulunma), "daki", "a" (yönelme), "ı" (belirtme), "ın" (ilgi).
+ */
+export function ek(name: string, type: "da" | "daki" | "a" | "ı" | "ın"): string {
+  const low = name.toLocaleLowerCase("tr-TR");
+  const vowels = [...low].filter((c) => "aeıioöuü".includes(c));
+  const lv = vowels[vowels.length - 1] ?? "a";
+  const back = "aıou".includes(lv);
+  const round = "ouöü".includes(lv);
+  const last = low[low.length - 1];
+  const endsVowel = "aeıioöuü".includes(last);
+  const hard = "fstkçşhp".includes(last);
+  const a = back ? "a" : "e";
+  const i = back ? (round ? "u" : "ı") : round ? "ü" : "i";
+  let s = "";
+  if (type === "da" || type === "daki") s = (hard ? "t" : "d") + a + (type === "daki" ? "ki" : "");
+  if (type === "a") s = (endsVowel ? "y" : "") + a;
+  if (type === "ı") s = (endsVowel ? "y" : "") + i;
+  if (type === "ın") s = (endsVowel ? "n" : "") + i + "n";
+  return `${name}’${s}`;
+}

@@ -17,6 +17,9 @@ export type RawListing = {
   priceTry: number | null;
   listingDate: string | null; // yyyy-mm-dd
   category: string;
+  features: string[];
+  labels: string[];
+  kimden: "emlakci" | "sahibi" | null;
 };
 
 const num = (s: string) => {
@@ -30,7 +33,9 @@ const trDate = (s: string) => {
 
 /** Tek bir liste sayfasının HTML'ini ayrıştırır (test edilebilir saf fonksiyon). */
 export function parseListPage(html: string, category: string, ilceName = "Kandıra"): RawListing[] {
-  const $ = cheerio.load(html);
+  // "Benzer İlanlar" bölümü başka köy/kategorilerden ilan getirir: oradan sonrasını alma
+  const cut = html.search(/>\s*Benzer İlanlar\s*</);
+  const $ = cheerio.load(cut > 0 ? html.slice(0, cut) : html);
   const out: RawListing[] = [];
   $("article").each((_, el) => {
     const a = $(el);
@@ -41,11 +46,17 @@ export function parseListPage(html: string, category: string, ilceName = "Kandı
     const href = link.attr("href");
     if (!href) return;
     const path = href.split("?")[0];
-    const id = path.match(/-(\d+)\/?$/)?.[1] ?? path.match(/(\d{5,})/)?.[1];
+    const id = a.attr("data-listing-id") ?? path.match(/-(\d+)\/?$/)?.[1] ?? path.match(/(\d{5,})/)?.[1];
     if (!id) return;
     let villageRaw: string | null = null, areaM2: number | null = null, listingDate: string | null = null;
+    let features: string[] = [];
     a.find("p").each((_, p) => {
       const t = $(p).text().replace(/\s+/g, " ").trim();
+      // "7616 m² · Parselli, Sanayi Elektriği · 282/m² · 31.10.2025" → özellikler
+      if (/m²\s*·/.test(t)) {
+        const seg = t.split("·").map((x) => x.trim()).filter((x) => x && !/m²$|\/m²$|^\d{2}\.\d{2}\.\d{4}$|^\+\d+$/.test(x));
+        if (seg.length && !features.length) features = seg.join(",").split(",").map((x) => x.trim()).filter((x) => x && x.length < 40);
+      }
       const vm = t.match(new RegExp(`${ilceName},\\s*(.+?)\\s+Mahallesi`, "i"));
       if (vm && !villageRaw) villageRaw = vm[1].trim();
       const am = t.match(/([\d.]+)\s*m²\s*·/);
@@ -59,7 +70,10 @@ export function parseListPage(html: string, category: string, ilceName = "Kandı
       const node = $(n);
       if (node.children().length === 0 && /₺/.test(node.text())) priceTry = num(node.text());
     });
-    out.push({ path, sourceId: id, title: link.text().trim(), villageRaw, areaM2, priceTry, listingDate, category });
+    const labels = a.find("[class*=badge-pill]").map((_, b) => $(b).text().trim()).get().filter((x) => x && x.length < 30);
+    const agent = a.find("[data-agent-type]").first().attr("data-agent-type");
+    const kimden = agent ? (/corporate|office|agency/i.test(agent) ? "emlakci" : /individual|owner|personal/i.test(agent) ? "sahibi" : null) : /sahibinden/i.test(text) ? "sahibi" : null;
+    out.push({ path, sourceId: id, title: link.text().trim(), villageRaw, areaM2, priceTry, listingDate, category, features, labels, kimden });
   });
   return out;
 }

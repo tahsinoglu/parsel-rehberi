@@ -11,7 +11,8 @@ import crypto from "node:crypto";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 export type Table =
-  | "subscribers" | "alerts" | "field_answers" | "sale_reports" | "listing_flags" | "link_checks" | "contact_messages";
+  | "subscribers" | "alerts" | "field_answers" | "sale_reports" | "listing_flags" | "link_checks" | "contact_messages"
+  | "experts" | "expert_complaints" | "expert_reveals" | "expert_votes";
 
 let sb: SupabaseClient | null | undefined;
 function supa(): SupabaseClient | null {

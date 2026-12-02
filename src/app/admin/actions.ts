@@ -36,6 +36,9 @@ const ALLOWED: Record<string, { table: Table; patch: Record<string, unknown> }> 
   islendi: { table: "link_checks", patch: { status: "islendi" } },
   cozuldu: { table: "listing_flags", patch: { resolved: true } },
   dogrulandi: { table: "sale_reports", patch: { verified: true } },
+  bilirkisi_onayla: { table: "experts", patch: { status: "onayli" } },
+  bilirkisi_reddet: { table: "experts", patch: { status: "reddedildi" } },
+  sikayet_kapat: { table: "expert_complaints", patch: { resolved: true } },
 };
 
 export async function act(form: FormData) {

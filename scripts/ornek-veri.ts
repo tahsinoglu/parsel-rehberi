@@ -206,6 +206,9 @@ seed.forEach(([ejName, count, med, mn, mx], vi) => {
       ada, parsel, parcelKey,
       firstSeen, lastSeen: SCAN_DATE, active: true, flags, history, events,
       detailFetchedAt: SCAN_DATE,
+      features: ["Yolu Açılmış", "Elektrik Hattı", "Su Hattı", "Parselli", "Sondaj Kuyusu", "İfrazlı"].filter(() => r() < 0.22),
+      labels: [r() < 0.28 ? "TAKASLI" : "", r() < 0.12 ? "YOLA YAKIN" : ""].filter(Boolean),
+      kimden: r() < 0.86 ? "emlakci" : "sahibi",
       ornek: true,
     });
   }

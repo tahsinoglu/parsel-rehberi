@@ -225,3 +225,25 @@ export function parcelSearchIndex() {
     .filter((l) => l.parcelKey && l.active)
     .map((l) => ({ key: l.parcelKey!, village: l.village, villageName: l.villageName, ada: l.ada!, parsel: l.parsel! }));
 }
+
+// ---------------------------------------------------------------------------
+// Satış geçmişi: ilandan kalkan ilanlar (satılmış olabilir) ve son fiyat değişimleri
+
+export function removedListings(slug: string, category: CategoryKey = "tarla") {
+  return listingViews
+    .filter((l) => l.village === slug && l.category === category && !l.active)
+    // aynı parsel yeniden ilana çıktıysa "kalktı" sayma
+    .filter((l) => !(l.parcelKey && listingViews.some((x) => x.parcelKey === l.parcelKey && x.active)))
+    .sort((a, b) => (a.lastSeen < b.lastSeen ? 1 : -1));
+}
+
+export function relistedInVillage(slug: string, category: CategoryKey = "tarla") {
+  return activeListings.filter((l) => l.village === slug && l.category === category && l.relistCount > 1);
+}
+
+export function recentPriceChanges(slug: string, category: CategoryKey = "tarla") {
+  return activeListings
+    .filter((l) => l.village === slug && l.category === category)
+    .flatMap((l) => l.events.filter((e) => e.type === "fiyat_dustu" || e.type === "fiyat_artti").map((e) => ({ l, e })))
+    .sort((a, b) => (a.e.at < b.e.at ? 1 : -1));
+}

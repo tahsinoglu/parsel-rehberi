@@ -167,6 +167,7 @@ p { text-wrap: pretty; }
 .badge-pahali { background: var(--r-soft); color: var(--r-ink); }
 .badge-soft { background: var(--soft-2); color: var(--ink-2); }
 .badge-accent { background: var(--accent-soft); color: var(--accent-ink); }
+.badge-ink { background: var(--ink); color: var(--bg); }
 .badge-line { border: 1.5px dashed var(--line-2); color: var(--muted); }
 .badge-sample { background: #fff4d6; color: #7a5300; }
 :root[data-theme="dark"] .badge-sample { background: #2f2610; color: #f3cd6a; }
@@ -295,5 +296,17 @@ fieldset { min-width: 0; }
 /* Kaydırma çubuğu gizle */
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Modal (native dialog) — masaüstünde ortada, telefonda alttan çekmece */
+.modal { border: 0; padding: 0; background: transparent; width: 100%; max-width: min(580px, calc(100vw - 24px)); margin: auto; color: var(--ink); overflow: visible; }
+.modal::backdrop { background: rgb(10 16 12 / 0.5); backdrop-filter: blur(4px); animation: fade-in 0.25s both; }
+.modal-body { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 22px; box-shadow: var(--sh-float); max-height: calc(100dvh - 32px); overflow: auto; }
+.modal[open] .modal-body { animation: pop 0.45s var(--spring) both; }
+@keyframes sheet-up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (max-width: 640px) {
+  .modal { max-width: 100vw; margin: auto 0 0; }
+  .modal-body { border-radius: 24px 24px 0 0; padding: 20px 18px calc(20px + env(safe-area-inset-bottom)); max-height: 92dvh; }
+  .modal[open] .modal-body { animation: sheet-up 0.45s var(--spring) both; }
+}
 
 }

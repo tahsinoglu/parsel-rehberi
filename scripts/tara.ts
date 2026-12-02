@@ -125,6 +125,7 @@ async function main() {
       id, source: "emlakjet", sourceId: r.sourceId, url: `https://www.emlakjet.com${r.path}`, title: r.title, village: v.slug, category: r.category as CategoryKey,
       areaM2: r.areaM2!, priceTry: r.priceTry!, listingDate: r.listingDate ?? scanDate, tapu: det?.tapu ?? null, imar: det?.imar ?? null,
       ada: det?.ada ?? null, parsel: det?.parsel ?? null, parcelKey: prev?.parcelKey ?? null, flags: prev?.flags.filter((f) => f !== "alan_uyumsuz") ?? [],
+      features: r.features, labels: r.labels, kimden: r.kimden,
       detailFetchedAt, seenAt: scanDate,
     });
     if (detailCount && detailCount % 25 === 0) log(`  detay: ${detailCount}`);

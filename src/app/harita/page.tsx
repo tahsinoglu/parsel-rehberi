@@ -18,6 +18,7 @@ export default function HaritaPage() {
     id: l.id, key: l.parcelKey, village: l.village, villageName: l.villageName, category: l.category, ppm2: Math.round(l.ppm2), price: l.priceTry,
     area: l.areaM2, band: l.band, vs: l.vsMedian, tapu: l.tapu, dropped: l.priceDropped, dropPct: l.lastDropPct, days: l.daysOnMarket,
     relist: l.relistCount, ada: l.ada, parsel: l.parsel, firstSeen: l.firstSeen, since: l.onMarketSince, median: l.villageMedian, url: l.url, ornek: !!l.ornek,
+    features: l.features ?? [], labels: l.labels ?? [], kimden: l.kimden ?? null,
   }));
   const vs: LiteVillage[] = villages.map((v) => ({
     slug: v.slug, name: v.name, lat: v.lat, lon: v.lon, tkgmId: v.tkgmId,

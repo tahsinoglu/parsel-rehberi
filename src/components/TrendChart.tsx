@@ -7,7 +7,7 @@ export function TrendChart({ points }: { points: { period: string; median: numbe
   const pts = points.filter((p) => p.median != null && p.n >= 3).slice(-12);
   if (pts.length < 2)
     return (
-      <div className="panel-soft p-6 h-full flex flex-col justify-center">
+      <div className="panel-soft p-6 flex flex-col justify-center">
         <div className="font-bold">Trend grafiği veri biriktikçe dolacak</div>
         <p className="small muted mt-1 mb-0">
           Her ay sonunda o ayın medyanını kaydediyoruz. İkinci aydan itibaren çizgi burada görünecek{pts.length === 1 ? ` (ilk nokta: ${num(pts[0].median)} TL/m²)` : ""}.

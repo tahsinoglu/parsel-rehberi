@@ -14,6 +14,7 @@ export default function Page() {
         <li><b>E-posta adresi:</b> yalnızca bülten, arazi alarmı ya da ilan kontrol sonucu için siz verdiğinizde.</li>
         <li><b>İsimsiz katkılar:</b> saha bilgisi cevapları, satış yılı / m² aralığı / fiyat aralığı. Bunlar kimliğinizle ilişkilendirilmez.</li>
         <li><b>İlan linkleri ve yapıştırdığınız ilan metni:</b> ilanı incelemek için.</li>
+        <li><b>Gönüllü köy bilirkişileri:</b> ad soyad, telefon numarası, köyle ilişki. Sitede yalnızca adın kısaltması (ör. “Ahmet Y.”) görünür; telefon numarası yalnızca kuralları onaylayan ziyaretçiye, tek tek istek üzerine gösterilir. Hukuki sebep: açık rızanız. İstediğiniz an listeden çıkabilirsiniz.</li>
         <li><b>Teknik veriler:</b> kötüye kullanımı önlemek için kısa süreli IP adresi kaydı. Çerez kullanan analitik araç kullanmıyoruz.</li>
       </ul>
       <h2>Hangi amaçla ve hangi hukuki sebeple?</h2>

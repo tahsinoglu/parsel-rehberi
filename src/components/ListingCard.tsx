@@ -7,8 +7,10 @@ import { Icon } from "./Icon";
 
 export type CardListing = Pick<
   ListingView,
-  "id" | "village" | "villageName" | "ppm2" | "priceTry" | "areaM2" | "band" | "vsMedian" | "tapu" | "priceDropped" | "lastDropPct" | "daysOnMarket" | "relistCount" | "parcelKey" | "ada" | "parsel" | "ornek"
+  "id" | "village" | "villageName" | "ppm2" | "priceTry" | "areaM2" | "band" | "vsMedian" | "tapu" | "priceDropped" | "lastDropPct" | "daysOnMarket" | "relistCount" | "parcelKey" | "ada" | "parsel" | "ornek" | "features" | "labels" | "kimden"
 >;
+
+const trTitle = (s: string) => s.toLocaleLowerCase("tr-TR").replace(/^./, (c) => c.toLocaleUpperCase("tr-TR"));
 
 export function listingHref(l: CardListing) {
   return l.parcelKey ? `/parsel/${l.parcelKey}` : `/harita?koy=${l.village}&ilan=${l.id}`;
@@ -24,6 +26,7 @@ export function ListingCard({ l, coords, showVillage = true, note }: { l: CardLi
           <div className="small muted font-semibold tabular">
             <span className="nowrap">{tlShort(l.priceTry)}</span> · <span className="nowrap">{m2(l.areaM2)}</span>
           </div>
+          {l.features && l.features.length > 0 && <div className="tiny muted mt-1 truncate">{l.features.slice(0, 3).join(" · ")}</div>}
         </div>
         <div className="shrink-0 rounded-[14px] bg-soft p-1 transition-transform duration-500 ease-[var(--spring)] group-hover:rotate-[-4deg] group-hover:scale-105">
           {coords ? (
@@ -40,6 +43,9 @@ export function ListingCard({ l, coords, showVillage = true, note }: { l: CardLi
         {l.tapu === "hisseli" && <HisseliBadge />}
         {l.priceDropped && <DropBadge pct={l.lastDropPct} />}
         {l.relistCount > 1 && <span className="badge badge-accent">{l.relistCount}. kez ilanda</span>}
+        {l.daysOnMarket <= 7 && <span className="badge badge-ink">Yeni</span>}
+        {l.kimden === "sahibi" && <span className="badge badge-soft">Sahibinden</span>}
+        {l.labels?.map((x) => <span key={x} className="badge badge-soft">{trTitle(x)}</span>)}
       </div>
       <div className="mt-4 pt-3 border-t border-line flex items-center justify-between tiny muted font-semibold">
         <span className="inline-flex items-center gap-1.5"><Icon name="clock" size={14} /> {durationTr(l.daysOnMarket)} satışta</span>

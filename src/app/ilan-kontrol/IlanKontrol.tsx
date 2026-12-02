@@ -8,7 +8,7 @@ import { PriceGauge } from "@/components/PriceGauge";
 import { ParcelShape } from "@/components/ParcelShape";
 import { ErrorNote, Success, useSubmit } from "@/components/forms";
 import { durationTr, m2, ppm2, tl, tlShort } from "@/lib/format";
-import { normalizeVillage } from "@/lib/text";
+import { normalizeVillage, ek } from "@/lib/text";
 import type { Band } from "@/lib/stats";
 
 export type KListing = {
@@ -99,7 +99,7 @@ export function IlanKontrol({ listings, villages }: { listings: KListing[]; vill
               </div>
               {similar.length > 0 && (
                 <div className="mt-8">
-                  <div className="font-bold mb-2">{found.villageName}’da benzer büyüklükte ilanlar</div>
+                  <div className="font-bold mb-2">{ek(found.villageName, "da")} benzer büyüklükte ilanlar</div>
                   <ul className="list-none m-0 p-0 divide-y divide-[var(--line)]">
                     {similar.map((s) => (
                       <li key={s.id}>
@@ -138,7 +138,7 @@ export function IlanKontrol({ listings, villages }: { listings: KListing[]; vill
                       <div className="mt-6">
                         <div className="font-extrabold text-[20px]">{ppm2(parsed.price / parsed.area)}</div>
                         <div className="mt-8"><PriceGauge value={parsed.price / parsed.area} median={parsed.village.median} p25={parsed.village.p25 ?? undefined} p75={parsed.village.p75 ?? undefined} /></div>
-                        <p className="tiny muted mt-3 mb-0">{parsed.village.name}’daki {parsed.village.n} aktif tarla ilanına göre. {parsed.hisseli ? "Hisseli ilanlarda m² fiyatı yanıltıcı olabilir." : ""}</p>
+                        <p className="tiny muted mt-3 mb-0">{ek(parsed.village.name, "daki")} {parsed.village.n} aktif tarla ilanına göre. {parsed.hisseli ? "Hisseli ilanlarda m² fiyatı yanıltıcı olabilir." : ""}</p>
                       </div>
                     ) : parsed.village && !parsed.village.median ? (
                       <p className="small muted mt-3 mb-0">{parsed.village.name} için kıyas yapacak kadar ilan yok (en az 3 gerekiyor).</p>

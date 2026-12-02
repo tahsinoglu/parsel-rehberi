@@ -28,6 +28,8 @@ npm run tara -- --ilce=kandira
 - **İlan kontrol kuyruğu:** Sahibinden/diğer linkleri elle inceleyin; e-posta bırakanlara sonucu yazın, "İşlendi" deyin.
 - **İlan bildirimleri:** "Satıldı" ve "Bilgi hatalı" bildirimlerine bakın.
 - **Satış kayıtları:** Mantıklı görünenleri "Doğrula".
+- **Bilirkişi başvuruları:** Telefonla kısa bir doğrulama yapıp "Onayla". Şikayetle askıya alınanları inceleyin; haklıysa "Reddet / listeden çıkar".
+- **Bilirkişi şikayetleri:** İnceleyip "Kapat".
 
 ## 4. Bülten (~3 dk)
 ```bash

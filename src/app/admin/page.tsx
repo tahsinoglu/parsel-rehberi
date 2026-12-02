@@ -42,9 +42,11 @@ export default async function AdminPage() {
         </section>
       </Page>
     );
-  const [checks, flags, sales, subs, alerts] = await Promise.all([
+  const [checks, flags, sales, subs, alerts, experts, complaints, reveals] = await Promise.all([
     select<Row>("link_checks"), select<Row>("listing_flags"), select<Row>("sale_reports"), select<Row>("subscribers"), select<Row>("alerts"),
+    select<Row>("experts"), select<Row>("expert_complaints"), select<Row>("expert_reveals"),
   ]);
+  const expertName = (id: unknown) => { const e = experts.find((x) => x.id === id); return e ? `${e.name} (${e.village_slug})` : String(id); };
   const unmatchedPath = path.join(process.cwd(), "data/unmatched-villages.json");
   const unmatched: string[] = fs.existsSync(unmatchedPath) ? JSON.parse(fs.readFileSync(unmatchedPath, "utf8")) : [];
   return (
@@ -53,11 +55,16 @@ export default async function AdminPage() {
         <div className="flex items-center justify-between gap-4 flex-wrap">
           <div>
             <h1 className="t-1">Yönetim</h1>
-            <p className="small muted mt-1">Depo: {storeKind()} · Onaylı abone: {subs.filter((s) => s.confirmed && !s.unsubscribed).length} / {subs.length} · Alarm: {alerts.filter((a) => a.confirmed && !a.unsubscribed).length}</p>
+            <p className="small muted mt-1">Depo: {storeKind()} · Onaylı abone: {subs.filter((s) => s.confirmed && !s.unsubscribed).length} / {subs.length} · Alarm: {alerts.filter((a) => a.confirmed && !a.unsubscribed).length} · Bilirkişi: {experts.filter((e) => e.status === "onayli").length} onaylı, {reveals.length} numara gösterimi</p>
           </div>
           <form action={logout}><button className="btn btn-line btn-sm">Çıkış</button></form>
         </div>
         <div className="grid gap-6 lg:grid-cols-2">
+          <Section title="Bilirkişi başvuruları" rows={experts.filter((e) => e.status === "bekliyor" || e.status === "askida")} action="bilirkisi_onayla" actionLabel="Onayla"
+            render={(r) => (<><b>{String(r.full_name ?? r.name)}</b> · {String(r.village_slug)} · {String(r.phone)}{r.status === "askida" ? <span className="badge badge-pahali ml-2">Şikayetle askıda</span> : null}<div className="tiny muted">{String(r.relation)} · {(r.topics as string[] | undefined)?.join(", ")}{r.note ? ` · “${String(r.note)}”` : ""}</div>
+              <form action={act} className="inline"><input type="hidden" name="id" value={r.id} /><input type="hidden" name="action" value="bilirkisi_reddet" /><button className="tiny link mt-1">Reddet / listeden çıkar</button></form></>)} />
+          <Section title="Bilirkişi şikayetleri" rows={complaints} done={(r) => !!r.resolved} action="sikayet_kapat" actionLabel="Kapat"
+            render={(r) => (<><b>{String(r.reason)}</b> · {expertName(r.expert_id)}{r.note ? <div className="muted">{String(r.note)}</div> : null}</>)} />
           <Section title="İlan kontrol kuyruğu" rows={checks} done={(r) => r.status === "islendi"} action="islendi" actionLabel="İşlendi"
             render={(r) => (<><a href={String(r.url)} target="_blank" rel="noopener" className="link font-semibold">{String(r.url).slice(0, 70)}</a>{r.contact_email ? <div className="tiny muted">Sonuç istendi (e-posta var)</div> : null}{r.pasted_text ? <div className="tiny muted line-clamp-2">{String(r.pasted_text).slice(0, 160)}</div> : null}</>)} />
           <Section title="İlan bildirimleri" rows={flags} done={(r) => !!r.resolved} action="cozuldu" actionLabel="Çözüldü"

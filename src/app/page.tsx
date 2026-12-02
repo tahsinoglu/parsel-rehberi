@@ -195,7 +195,7 @@ export default function Home() {
           <div data-reveal className="card card-hover group p-7 sm:p-9 flex flex-col">
             <span className="grid place-items-center w-12 h-12 rounded-[14px] bg-ink text-[var(--bg)] transition-transform duration-500 ease-[var(--spring)] group-hover:-rotate-6 group-hover:scale-105"><Icon name="question" size={22} /></span>
             <h2 className="t-2 mt-6">Bir sorum var</h2>
-            <p className="muted mt-3 mb-6">Gözünüze bir ilan mı takıldı? Linkini yapıştırın, köy ortalamasına göre nerede durduğunu söyleyelim. Bu arazide ne yapılabilir diye merak ediyorsanız 5 soruluk testi deneyin.</p>
+            <p className="muted mt-3 mb-6">Gözünüze bir ilan mı takıldı? Linkini yapıştırın, köy ortalamasına göre nerede durduğunu söyleyelim. Köyle ilgili sorularınızı da o köyü bilen gönüllülere <b className="text-ink">ücretsiz</b> sorabilirsiniz.</p>
             <span className="mt-auto flex flex-wrap gap-2">
               <Link href="/ilan-kontrol" transitionTypes={["nav-forward"]} className="btn btn-ink btn-sm">Bu ilan makul mu?</Link>
               <Link href="/ne-yapabilirim" transitionTypes={["nav-forward"]} className="btn btn-line btn-sm">Bu arazide ne yapabilirim?</Link>
@@ -204,8 +204,8 @@ export default function Home() {
           <Link href="/katki" transitionTypes={["nav-forward"]} data-reveal style={{ ["--d" as string]: "90ms" }} className="card card-hover group p-7 sm:p-9 no-underline flex flex-col bg-[var(--accent-soft)] !border-transparent">
             <span className="grid place-items-center w-12 h-12 rounded-[14px] bg-accent text-[#1d1206] transition-transform duration-500 ease-[var(--spring)] group-hover:rotate-6 group-hover:scale-105"><Icon name="pen" size={22} /></span>
             <h2 className="t-2 mt-6">Bildiğim bir şey var</h2>
-            <p className="muted mt-3 mb-6">Köy yolu kışın açık mı, elektrik nerede, geçen yıl kaça satıldı? Tek tıkla paylaşın. İsminiz hiçbir yerde görünmez, bilginiz bir sonraki alıcının işine yarar.</p>
-            <span className="mt-auto"><span className="btn btn-accent btn-sm">Saha bilgisi paylaş</span></span>
+            <p className="muted mt-3 mb-6">Köy yolu kışın açık mı, elektrik nerede, geçen yıl kaça satıldı? Tek tıkla paylaşın ya da köyünüzün <b className="text-ink">gönüllü bilirkişisi</b> olun; toprak arayanlar size birkaç soru sorabilsin.</p>
+            <span className="mt-auto"><span className="btn btn-accent btn-sm">Köyümü biliyorum</span></span>
           </Link>
         </div>
       </section>

@@ -12,12 +12,15 @@ import { PriceGauge } from "@/components/PriceGauge";
 import { ParcelShape } from "@/components/ParcelShape";
 import { durationPlain, durationTr, m2, num, ppm2, tl, tlShort, dateTr } from "@/lib/format";
 import { normalizeVillage } from "@/lib/text";
+import { ExpertsTeaser } from "@/components/Experts";
+import { FollowButton } from "@/components/contrib";
 import type { Band } from "@/lib/stats";
 
 export type LiteListing = {
   id: string; key: string | null; village: string; villageName: string; category: string; ppm2: number; price: number; area: number;
   band: Band | null; vs: number | null; tapu: "mustakil" | "hisseli" | null; dropped: boolean; dropPct: number | null; days: number;
   relist: number; ada: string | null; parsel: string | null; firstSeen: string; since: string; median: number | null; url: string; ornek: boolean;
+  features: string[]; labels: string[]; kimden: "emlakci" | "sahibi" | null;
 };
 export type LiteVillage = {
   slug: string; name: string; lat: number; lon: number; tkgmId: number | null;
@@ -37,9 +40,14 @@ type Props = {
   boundaries: Record<string, { type: "Polygon" | "MultiPolygon"; coordinates: unknown }>;
 };
 
-type Sort = "yeni" | "ucuz" | "uzun";
-type Filters = { minPrice: string; maxPrice: string; minArea: string; maxArea: string; tapu: "" | "mustakil" | "hisseli"; old90: boolean; dropped: boolean };
-const NO_FILTERS: Filters = { minPrice: "", maxPrice: "", minArea: "", maxArea: "", tapu: "", old90: false, dropped: false };
+type Sort = "yeni" | "avantaj" | "dusen" | "ucuz" | "uzun" | "buyuk";
+const SORTS: [Sort, string][] = [["yeni", "En yeni"], ["avantaj", "Fiyat avantajı"], ["dusen", "Fiyatı düşenler önce"], ["ucuz", "En ucuz m²"], ["uzun", "En uzun satışta"], ["buyuk", "En büyük alan"]];
+type Filters = {
+  minPrice: string; maxPrice: string; minArea: string; maxArea: string; tapu: "" | "mustakil" | "hisseli"; old90: boolean; dropped: boolean;
+  takas: boolean; recent: "" | "7" | "30"; features: string[];
+};
+const NO_FILTERS: Filters = { minPrice: "", maxPrice: "", minArea: "", maxArea: "", tapu: "", old90: false, dropped: false, takas: false, recent: "", features: [] };
+const trTitle = (s: string) => s.toLocaleLowerCase("tr-TR").replace(/^./, (c) => c.toLocaleUpperCase("tr-TR"));
 
 function bandColor(r: number | null) {
   if (r == null) return "#9aa6a0";
@@ -128,6 +136,9 @@ export function HaritaApp(p: Props) {
       if (f.tapu && l.tapu !== f.tapu) return false;
       if (f.old90 && l.days < 90) return false;
       if (f.dropped && !l.dropped) return false;
+      if (f.takas && !l.labels.includes("TAKASLI")) return false;
+      if (f.recent && l.days > Number(f.recent)) return false;
+      if (f.features.length && !f.features.every((x) => l.features.includes(x))) return false;
       return true;
     },
     [filters, cat],
@@ -138,7 +149,9 @@ export function HaritaApp(p: Props) {
     () => ({ ...p.parcels, features: p.parcels.features.filter((f) => filteredKeys.has(f.properties.key)) }),
     [p.parcels, filteredKeys],
   );
-  const activeFilterCount = Object.entries(filters).filter(([, v]) => v !== "" && v !== false).length;
+  const activeFilterCount = Object.entries(filters).filter(([, v]) => v !== "" && v !== false && !(Array.isArray(v) && !v.length)).length;
+  const allFeatures = useMemo(() => [...new Set(p.listings.flatMap((l) => l.features))].sort((a, b) => a.localeCompare(b, "tr")), [p.listings]);
+  const [kimden, setKimden] = useState<"" | "sahibi" | "emlakci">("");
 
   const villagePoints: VillagePoint[] = useMemo(
     () =>
@@ -164,12 +177,15 @@ export function HaritaApp(p: Props) {
   const hasGeom = (k: string) => geomKeys.has(k);
 
   const villageListings = useMemo(() => {
-    const arr = filtered.filter((l) => l.village === village?.slug);
+    const arr = filtered.filter((l) => l.village === village?.slug && (!kimden || l.kimden === kimden));
     if (sort === "yeni") arr.sort((a, b) => (a.firstSeen < b.firstSeen ? 1 : -1));
+    if (sort === "avantaj") arr.sort((a, b) => (a.vs ?? 9) - (b.vs ?? 9));
+    if (sort === "dusen") arr.sort((a, b) => Number(b.dropped) - Number(a.dropped) || (b.dropPct ?? 0) - (a.dropPct ?? 0));
     if (sort === "ucuz") arr.sort((a, b) => a.ppm2 - b.ppm2);
     if (sort === "uzun") arr.sort((a, b) => b.days - a.days);
+    if (sort === "buyuk") arr.sort((a, b) => b.area - a.area);
     return arr;
-  }, [filtered, village, sort]);
+  }, [filtered, village, sort, kimden]);
 
   function chooseVillage(slug: string | null) {
     setKoy(slug);
@@ -245,8 +261,8 @@ export function HaritaApp(p: Props) {
             </button>
           </div>
           <div className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[var(--spring)] ${filtersOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
-            <div className="overflow-hidden">
-              <FilterForm value={filters} onChange={setFilters} />
+            <div className="overflow-hidden" inert={!filtersOpen}>
+              <FilterForm value={filters} onChange={setFilters} features={allFeatures} />
             </div>
           </div>
         </div>
@@ -265,7 +281,10 @@ export function HaritaApp(p: Props) {
                 </button>
                 <div className="flex items-start justify-between gap-3">
                   <h1 className="text-[28px] font-extrabold tracking-tight">{village.name}</h1>
-                  <Link href={`/kocaeli/kandira/${village.slug}`} transitionTypes={["nav-forward"]} className="btn btn-line btn-sm shrink-0">Köy sayfası</Link>
+                  <div className="flex gap-1.5 shrink-0">
+                    <FollowButton id={`koy:${village.slug}`} label={village.name} />
+                    <Link href={`/kocaeli/kandira/${village.slug}`} transitionTypes={["nav-forward"]} className="btn btn-line btn-sm">Köy sayfası</Link>
+                  </div>
                 </div>
                 <p className="tiny muted font-semibold mt-1">Kandıra · {p.categories.find((c) => c.key === cat)?.label} ilanları</p>
                 {vs?.enough ? (
@@ -282,13 +301,22 @@ export function HaritaApp(p: Props) {
                     <Link href={`/alarm?koy=${village.slug}`} className="btn btn-ink btn-sm mt-3">Yeni ilan çıkınca haber ver</Link>
                   </div>
                 )}
-                <div className="mt-6 flex items-center justify-between gap-2">
+                <ExpertsTeaser village={village.slug} villageName={village.name} />
+                <div className="mt-6 seg w-full" role="group" aria-label="Kimden">
+                  {([["", "Tümü"], ["sahibi", "Sahibinden"], ["emlakci", "Emlakçıdan"]] as const).map(([k, t]) => {
+                    const n = filtered.filter((l) => l.village === village.slug && (!k || l.kimden === k)).length;
+                    return (
+                      <button key={k} type="button" aria-pressed={kimden === k} onClick={() => setKimden(k)} className="flex-1 justify-center">
+                        {t} <span className="tiny opacity-70 tabular">{n}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="mt-3 flex items-center justify-between gap-2">
                   <div className="font-bold">{villageListings.length} ilan{activeFilterCount ? " (filtreli)" : ""}</div>
                   <label className="sr-only" htmlFor="sirala">Sırala</label>
                   <select id="sirala" value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="select !w-auto !min-h-[40px] !text-[14px] !font-bold">
-                    <option value="yeni">En yeni</option>
-                    <option value="ucuz">En ucuz m²</option>
-                    <option value="uzun">En uzun satışta</option>
+                    {SORTS.map(([k, t]) => <option key={k} value={k}>{t}</option>)}
                   </select>
                 </div>
                 <ul className="list-none m-0 p-0 mt-3 space-y-2">
@@ -388,6 +416,9 @@ function ListingRow({ l, onClick }: { l: LiteListing; onClick: () => void }) {
           {l.band && <span className={`badge badge-${l.band} !text-[11px]`}>{l.band === "ucuz" ? "Ucuz" : l.band === "pahali" ? "Pahalı" : "Ortalama"}</span>}
           {l.tapu === "hisseli" && <span className="badge badge-line !text-[11px]">Hisseli</span>}
           {l.dropped && <span className="badge badge-ucuz !text-[11px]">Fiyat düştü</span>}
+          {l.days <= 7 && <span className="badge badge-ink !text-[11px]">Yeni</span>}
+          {l.kimden === "sahibi" && <span className="badge badge-soft !text-[11px]">Sahibinden</span>}
+          {l.labels.includes("TAKASLI") && <span className="badge badge-soft !text-[11px]">Takaslı</span>}
           {!l.key && <span className="badge badge-soft !text-[11px]">{l.ornek ? "Örnek ilan" : "Konumu belirsiz"}</span>}
         </span>
       </span>
@@ -494,8 +525,8 @@ function DistrictPanel({ villages, cat, districtMedian, onPick, total, approx }:
   );
 }
 
-function FilterForm({ value, onChange }: { value: Filters; onChange: (f: Filters) => void }) {
-  const set = (k: keyof Filters, v: string | boolean) => onChange({ ...value, [k]: v });
+function FilterForm({ value, onChange, features }: { value: Filters; onChange: (f: Filters) => void; features: string[] }) {
+  const set = (k: keyof Filters, v: string | boolean | string[]) => onChange({ ...value, [k]: v });
   return (
     <div className="pt-1 pb-1 space-y-3">
       <div className="grid grid-cols-2 gap-2">
@@ -512,7 +543,31 @@ function FilterForm({ value, onChange }: { value: Filters; onChange: (f: Filters
       <div className="flex flex-wrap gap-2">
         <label className="check !text-ink font-semibold"><input type="checkbox" checked={value.old90} onChange={(e) => set("old90", e.target.checked)} /> 90+ gündür satışta</label>
         <label className="check !text-ink font-semibold"><input type="checkbox" checked={value.dropped} onChange={(e) => set("dropped", e.target.checked)} /> Fiyatı düşenler</label>
+        <label className="check !text-ink font-semibold"><input type="checkbox" checked={value.takas} onChange={(e) => set("takas", e.target.checked)} /> Takaslı</label>
       </div>
+      <div>
+        <div className="tiny font-bold muted mb-1.5">İlana çıkış</div>
+        <div className="seg w-full" role="group" aria-label="İlan tarihi">
+          {([["", "Hepsi"], ["7", "Son 7 gün"], ["30", "Son 30 gün"]] as const).map(([k, t]) => (
+            <button key={k} type="button" aria-pressed={value.recent === k} onClick={() => set("recent", k)} className="flex-1 justify-center">{t}</button>
+          ))}
+        </div>
+      </div>
+      {features.length > 0 && (
+        <div>
+          <div className="tiny font-bold muted mb-1.5">Altyapı (ilana göre)</div>
+          <div className="flex flex-wrap gap-1.5">
+            {features.map((x) => {
+              const on = value.features.includes(x);
+              return (
+                <button key={x} type="button" aria-pressed={on} onClick={() => set("features", on ? value.features.filter((y) => y !== x) : [...value.features, x])} className={`badge !text-[13px] !py-1.5 !px-2.5 transition-colors ${on ? "!bg-ink !text-[var(--bg)]" : "badge-soft"}`}>
+                  {on && <Icon name="check" size={12} strokeWidth={3} />} {trTitle(x)}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
       <button type="button" onClick={() => onChange(NO_FILTERS)} className="tiny font-bold link">Filtreleri temizle</button>
     </div>
   );

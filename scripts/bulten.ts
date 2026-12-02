@@ -7,6 +7,7 @@
  *   public/og/bulten-{yyyy-ww}.png      1080×1350 Instagram görseli
  * --gonder: onaylı abonelere bülteni, eşleşen alarmlara yeni ilanları e-postayla gönderir (Supabase + Resend gerekir).
  */
+import { ek } from "../src/lib/text";
 import fs from "node:fs";
 import { args, writeText, ROOT } from "./lib/files";
 import { activeListings, allVillageStats, districtSummary, meta, weekly, type ListingView } from "../src/lib/data";
@@ -59,7 +60,7 @@ ${longest.map((l) => line(l, `${durationTr(l.daysOnMarket)} satışta${l.relistC
 ${cheapest.map((l) => line(l, `köy medyanının %${Math.round((1 - (l.vsMedian ?? 1)) * 100)} altında`)).join("\n")}
 
 ${featured ? `## Köy tanıtımı: ${featured.name}
-${featured.name}’da ${featured.activeCount} aktif tarla ilanı var, medyan **${ppm2(featured.summary!.median)}** (ilanların yarısı ${num(featured.summary!.p25)}–${num(featured.summary!.p75)} TL/m² arasında). [Köy sayfası](${SITE}/kocaeli/kandira/${featured.slug})
+${ek(featured.name, "da")} ${featured.activeCount} aktif tarla ilanı var, medyan **${ppm2(featured.summary!.median)}** (ilanların yarısı ${num(featured.summary!.p25)}–${num(featured.summary!.p75)} TL/m² arasında). [Köy sayfası](${SITE}/kocaeli/kandira/${featured.slug})
 ` : ""}
 > İlan fiyatları pazarlık öncesi istenen fiyattır, gerçekleşen satış değildir.
 `;

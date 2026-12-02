@@ -22,6 +22,7 @@ function Inner({ villages }: { villages: V[] }) {
           <div className="mt-4 flex flex-wrap gap-2">
             <Link href={`/kocaeli/kandira/${chosen.slug}#saha`} className="btn btn-accent btn-sm">Saha sorularını cevapla</Link>
             <Link href={`/kocaeli/kandira/${chosen.slug}#satis`} className="btn btn-line btn-sm">Satış fiyatı paylaş</Link>
+            <Link href={`/kocaeli/kandira/${chosen.slug}#bilirkisi`} className="btn btn-line btn-sm">Gönüllü bilirkişi ol</Link>
           </div>
         </div>
       )}
@@ -33,7 +34,7 @@ function Inner({ villages }: { villages: V[] }) {
       <ul className="list-none m-0 p-0 mt-3 grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-[420px] overflow-y-auto pr-1">
         {list.map((v) => (
           <li key={v.slug}>
-            <Link href={`/kocaeli/kandira/${v.slug}#saha`} className="card card-hover flex items-center justify-between gap-2 px-4 py-3 min-h-[52px] no-underline font-bold">
+            <Link href={`/kocaeli/kandira/${v.slug}#bilirkisi`} className="card card-hover flex items-center justify-between gap-2 px-4 py-3 min-h-[52px] no-underline font-bold">
               <span className="truncate">{v.name}</span>
               <Icon name="chevronRight" size={16} className="text-muted shrink-0" />
             </Link>

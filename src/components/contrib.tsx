@@ -1,4 +1,5 @@
 "use client";
+import { ek } from "@/lib/text";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Icon, type IconName } from "./Icon";
@@ -181,7 +182,7 @@ export function AlarmBox({ village, villageName, title }: { village?: string; vi
       <div className="flex items-start gap-3">
         <span className="grid place-items-center w-10 h-10 rounded-[12px] bg-accent text-[#1d1206] shrink-0"><Icon name="bell" /></span>
         <div>
-          <div className="font-extrabold text-[18px]">{title ?? `${villageName}’da yeni ilan çıkınca haber verelim mi?`}</div>
+          <div className="font-extrabold text-[18px]">{title ?? `${ek(villageName ?? "", "da")} yeni ilan çıkınca haber verelim mi?`}</div>
           <p className="small muted m-0 mt-1">Haftalık taramadan sonra, köy medyanına göre ne kadar ucuz/pahalı olduğunu da yazarak gönderiyoruz. Ücretsiz.</p>
         </div>
       </div>
@@ -262,7 +263,7 @@ export function ListingFlags({ listingId }: { listingId: string }) {
         ))}
       </div>
       <div className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[var(--spring)] ${kind ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
-        <div className="overflow-hidden">
+        <div className="overflow-hidden" inert={!kind}>
           <form className="pt-3 space-y-2" onSubmit={(e) => { e.preventDefault(); if (kind) submit({ type: "bildirim", listingId, kind, note }); }}>
             <label className="sr-only" htmlFor="not">Not</label>
             <textarea id="not" className="textarea !min-h-[84px]" placeholder="İsterseniz kısa bir not ekleyin (ör. “Geçen ay satıldı, komşusuyum”)" value={note} onChange={(e) => setNote(e.target.value)} />
