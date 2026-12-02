@@ -1,0 +1,6 @@
+[
+  { "key": "tarla", "label": "Tarla", "emlakjet": "satilik-tarla", "main": true },
+  { "key": "bag-bahce", "label": "Bağ-Bahçe", "emlakjet": "satilik-bag-bahce" },
+  { "key": "arsa", "label": "Arsa", "emlakjet": "satilik-arsa" },
+  { "key": "arazi", "label": "Arazi", "emlakjet": "satilik-arazi", "hiddenInUi": true }
+]

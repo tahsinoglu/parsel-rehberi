@@ -1,0 +1,8 @@
+[
+  {
+    "il": "Kocaeli", "ilSlug": "kocaeli", "ilce": "Kandıra", "slug": "kandira",
+    "tkgmIlId": 63, "tkgmIlceId": 626, "emlakjetSlug": "kocaeli-kandira",
+    "center": [30.155, 41.07], "bbox": [29.86, 40.97, 30.46, 41.2],
+    "tkgmKnownVillages": { "Nasuhlar": 144624, "Kocakaymaz": 144815, "Dalca": 122353, "Sepetçi": 148361, "Bağirganli": 149664 }
+  }
+]

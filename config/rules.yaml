@@ -1,0 +1,205 @@
+# "Bu arazide ne yapabilirim?" kuralları
+#
+# ÖNEMLİ: Bu dosyadaki hiçbir eşik tahminle doldurulmadı.
+# - Kaynağı ve sayısı kesinleşmemiş her eşik `deger: null` ve `durum: DOĞRULANACAK` olarak bırakıldı.
+# - Her kuralda `dogrulandi: false` var. Bir hukukçu ya da Kocaeli İl / Kandıra İlçe Tarım ve Orman Müdürlüğü ile
+#   teyit edildikten sonra eşik değeri girilip `dogrulandi: true` yapılmalı.
+# - Eşiği null olan bir koşul değerlendirilemez; sonuç "belirsiz" (henüz doğrulanmadı) olarak gösterilir.
+#
+# Koşul türleri (hepsi VE ile bağlanır):
+#   tapu: mustakil | hisseli
+#   nitelik_in: [tarla, bahce, ...]
+#   yerlesik: evet | hayir            (köy yerleşik alanı içinde mi?)
+#   alan_lt / alan_gte: <esik anahtarı> (parsel m²)
+#   aile_alan_lt / aile_alan_gte: <esik anahtarı> (ailenin ilçedeki toplam arazisi, m²)
+# Sonuçlar: evet | hayir | izne_bagli | belirsiz
+
+genel_not: "Bilgi amaçlıdır. Kesin bilgi için Kandıra İlçe Tarım ve Orman Müdürlüğü'ne ve belediyeye danışın."
+
+esikler:
+  bag_evi_asgari_parsel:
+    deger: null
+    durum: DOĞRULANACAK
+    aciklama: "Bağ evi yapılabilmesi için gereken asgari parsel büyüklüğü (m²)"
+    kaynak: "Planlı/Plansız Alanlar İmar Yönetmeliği ilgili maddesi — DOĞRULANACAK"
+  bag_evi_taban_alani:
+    deger: null
+    durum: DOĞRULANACAK
+    aciklama: "Bağ evinde izin verilen azami taban alanı (m² ya da oran)"
+    kaynak: "DOĞRULANACAK"
+  tarimsal_yapi_asgari_parsel:
+    deger: null
+    durum: DOĞRULANACAK
+    aciklama: "Tarımsal amaçlı yapı (depo, sundurma, ahır) için asgari parsel büyüklüğü (m²)"
+    kaynak: "DOĞRULANACAK"
+  ifraz_asgari_buyukluk:
+    deger: null
+    durum: DOĞRULANACAK
+    aciklama: "Kocaeli için asgari tarımsal arazi büyüklüğü / yeter gelirli arazi büyüklüğü (m²); arazi sınıfına göre değişir"
+    kaynak: "5403 sayılı Toprak Koruma ve Arazi Kullanımı Kanunu, Madde 8 ve ekli cetvel — DOĞRULANACAK"
+  ges_izin_esigi:
+    deger: null
+    durum: DOĞRULANACAK
+    aciklama: "Arazi üzerine güneş enerjisi santrali için tarım dışı kullanım izni gerektiren durumlar"
+    kaynak: "DOĞRULANACAK"
+
+sonuclar:
+  - key: bag_evi
+    baslik: "Bağ evi"
+    aciklama: "Bağ, bahçe ve tarla içinde küçük, tek katlı konut niteliğinde yapı."
+    kurallar:
+      - kosul: { tapu: hisseli }
+        sonuc: izne_bagli
+        not: "Hisseli parsellerde yapı ruhsatı için diğer hissedarların muvafakati gerekir."
+        kaynak: "Tapu ve imar uygulaması — DOĞRULANACAK"
+        dogrulandi: false
+      - kosul: { yerlesik: evet }
+        sonuc: izne_bagli
+        not: "Köy yerleşik alanı içindeki yapılar için köy/belediye izin süreci uygulanır."
+        kaynak: "3194 sayılı İmar Kanunu, Madde 27 — DOĞRULANACAK"
+        dogrulandi: false
+      - kosul: { alan_lt: bag_evi_asgari_parsel }
+        sonuc: hayir
+        not: "Parsel, bağ evi için gereken asgari büyüklüğün altında görünüyor."
+        kaynak: "Planlı/Plansız Alanlar İmar Yönetmeliği — DOĞRULANACAK"
+        dogrulandi: false
+    varsayilan:
+      sonuc: izne_bagli
+      not: "Belediyeden yapı ruhsatı ve tarım müdürlüğünden görüş gerekir."
+      kaynak: "3194 sayılı İmar Kanunu; 5403 sayılı Kanun — DOĞRULANACAK"
+      dogrulandi: false
+
+  - key: tarimsal_depo
+    baslik: "Tarımsal depo / sundurma"
+    aciklama: "Alet, ürün ve gübre deposu, hayvan barınağı olmayan sundurma."
+    kurallar:
+      - kosul: { alan_lt: tarimsal_yapi_asgari_parsel }
+        sonuc: hayir
+        not: "Parsel, tarımsal yapı için gereken asgari büyüklüğün altında görünüyor."
+        kaynak: "DOĞRULANACAK"
+        dogrulandi: false
+    varsayilan:
+      sonuc: izne_bagli
+      not: "Tarımsal amaçlı yapılar için il/ilçe tarım müdürlüğünden uygunluk görüşü ve belediyeden ruhsat alınır."
+      kaynak: "5403 sayılı Kanun, Madde 13 — DOĞRULANACAK"
+      dogrulandi: false
+
+  - key: sera
+    baslik: "Sera"
+    aciklama: "Örtü altı yetiştiricilik (plastik ya da cam sera)."
+    kurallar: []
+    varsayilan:
+      sonuc: izne_bagli
+      not: "Basit, sökülebilir örtü altı yapılarla kalıcı (temelli) seralar farklı işleme tabidir."
+      kaynak: "DOĞRULANACAK"
+      dogrulandi: false
+
+  - key: kumes_ahir
+    baslik: "Kümes / ahır"
+    aciklama: "Hayvan barınağı. Yerleşim yerine uzaklık ve çevre şartları aranabilir."
+    kurallar:
+      - kosul: { yerlesik: evet }
+        sonuc: izne_bagli
+        not: "Köy yerleşik alanı içinde hayvan barınağı için ek şartlar olabilir."
+        kaynak: "DOĞRULANACAK"
+        dogrulandi: false
+    varsayilan:
+      sonuc: izne_bagli
+      not: "Tarım müdürlüğü uygunluk görüşü ve belediye ruhsatı gerekir."
+      kaynak: "DOĞRULANACAK"
+      dogrulandi: false
+
+  - key: arihane
+    baslik: "Arıhane / kovan"
+    aciklama: "Kovan yerleştirme ve küçük arıcılık yapısı."
+    kurallar: []
+    varsayilan:
+      sonuc: belirsiz
+      not: "Kovan konulması ile kalıcı arıhane yapısı farklı değerlendirilir; kayıt ve mesafe şartları olabilir."
+      kaynak: "DOĞRULANACAK"
+      dogrulandi: false
+
+  - key: konteyner
+    baslik: "Konteyner / tiny house"
+    aciklama: "Tekerlekli ya da konteyner tipi taşınabilir yaşam alanı."
+    kurallar: []
+    varsayilan:
+      sonuc: izne_bagli
+      not: "Tarım arazisine kurulumu izne tabidir. İzinsiz kurulan yapılar için yıkım ve para cezası uygulanabilir."
+      kaynak: "3194 sayılı İmar Kanunu; 5403 sayılı Kanun — DOĞRULANACAK"
+      dogrulandi: false
+
+  - key: gunes_cati
+    baslik: "Güneş paneli (çatı üstü)"
+    aciklama: "Mevcut ruhsatlı bir yapının çatısına panel."
+    kurallar: []
+    varsayilan:
+      sonuc: izne_bagli
+      not: "Ruhsatlı bir yapı ve dağıtım şirketine bağlantı başvurusu gerekir."
+      kaynak: "Lisanssız elektrik üretimi mevzuatı — DOĞRULANACAK"
+      dogrulandi: false
+
+  - key: gunes_arazi
+    baslik: "Güneş paneli (arazi GES)"
+    aciklama: "Toprak üzerine kurulan panel tarlası."
+    kurallar:
+      - kosul: { nitelik_in: [bahce, dikili, zeytinlik, findiklik] }
+        sonuc: hayir
+        not: "Dikili tarım arazilerinde tarım dışı kullanım izni alınması güçtür."
+        kaynak: "5403 sayılı Kanun, Madde 13 — DOĞRULANACAK"
+        dogrulandi: false
+    varsayilan:
+      sonuc: izne_bagli
+      not: "Tarım dışı kullanım izni ve bağlantı görüşü gerekir."
+      kaynak: "5403 sayılı Kanun — DOĞRULANACAK"
+      dogrulandi: false
+
+  - key: cit
+    baslik: "Çit / tel örgü"
+    aciklama: "Parsel sınırına sökülebilir çit."
+    kurallar:
+      - kosul: { tapu: hisseli }
+        sonuc: izne_bagli
+        not: "Hisseli parselde tek bir hissedar tüm parseli çevirmeden önce diğer hissedarlarla anlaşmalıdır."
+        kaynak: "Paylı mülkiyet hükümleri (Türk Medeni Kanunu) — DOĞRULANACAK"
+        dogrulandi: false
+    varsayilan:
+      sonuc: evet
+      not: "Sökülebilir tel çit genellikle izin gerektirmez; önce sınır aplikasyonu yaptırmanız önerilir."
+      kaynak: "DOĞRULANACAK"
+      dogrulandi: false
+
+  - key: duvar
+    baslik: "Duvar (taş / beton)"
+    aciklama: "Temelli bahçe duvarı."
+    kurallar: []
+    varsayilan:
+      sonuc: izne_bagli
+      not: "Temelli duvarlar belediye iznine tabi olabilir."
+      kaynak: "DOĞRULANACAK"
+      dogrulandi: false
+
+  - key: kuyu
+    baslik: "Kuyu (sondaj)"
+    aciklama: "Yer altı suyu kuyusu."
+    kurallar: []
+    varsayilan:
+      sonuc: izne_bagli
+      not: "Yer altı suyu kullanımı için DSİ'den belge alınır."
+      kaynak: "167 sayılı Yeraltı Suları Hakkında Kanun — DOĞRULANACAK"
+      dogrulandi: false
+
+  - key: ifraz
+    baslik: "İfraz (bölünme)"
+    aciklama: "Parseli iki ya da daha fazla parsele ayırma."
+    kurallar:
+      - kosul: { alan_lt: ifraz_asgari_buyukluk }
+        sonuc: hayir
+        not: "Tarım arazileri asgari büyüklüğün altına bölünemez."
+        kaynak: "5403 sayılı Kanun, Madde 8 — DOĞRULANACAK"
+        dogrulandi: false
+    varsayilan:
+      sonuc: izne_bagli
+      not: "Bölünme için tarım müdürlüğü görüşü gerekir; asgari büyüklük arazi sınıfına göre değişir."
+      kaynak: "5403 sayılı Kanun, Madde 8 — DOĞRULANACAK"
+      dogrulandi: false

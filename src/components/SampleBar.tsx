@@ -1,0 +1,14 @@
+import Link from "next/link";
+import { isSample } from "@/lib/data";
+
+export function SampleBar() {
+  if (!isSample) return null;
+  return (
+    <div className="sample-bar">
+      <div className="wrap py-2 text-[13px] font-bold flex items-center justify-center gap-2 text-center">
+        <span>Örnek veri: köy özetleri gerçek taramadan, ilanlar ve parsel çizimleri bu özetlerden üretildi.</span>
+        <Link href="/veri-kaynaklari#ornek-veri" className="underline underline-offset-2 whitespace-nowrap">Ne demek?</Link>
+      </div>
+    </div>
+  );
+}

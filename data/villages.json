@@ -1,0 +1,1133 @@
+[
+ {
+  "slug": "sepetci",
+  "name": "Sepetçi",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Sepetçi"
+  ],
+  "tkgmName": "Sepetçi",
+  "tkgmId": 148361,
+  "lon": 30.11979,
+  "lat": 41.07194,
+  "approx": true
+ },
+ {
+  "slug": "ahmethacilar",
+  "name": "Ahmethacılar",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Ahmethacılar"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.33553,
+  "lat": 41.06823,
+  "approx": true
+ },
+ {
+  "slug": "kocakaymaz",
+  "name": "Kocakaymaz",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Kocakaymas"
+  ],
+  "tkgmName": "Kocakaymaz",
+  "tkgmId": 144815,
+  "lon": 30.38692,
+  "lat": 41.05036,
+  "approx": true
+ },
+ {
+  "slug": "saricaali",
+  "name": "Sarıcaali",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Sarıcaali"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.2959,
+  "lat": 41.06547,
+  "approx": true
+ },
+ {
+  "slug": "safali",
+  "name": "Safalı",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Safalı"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.04267,
+  "lat": 41.06875,
+  "approx": true
+ },
+ {
+  "slug": "calca",
+  "name": "Çalca",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Çalca"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.37219,
+  "lat": 41.06676,
+  "approx": true
+ },
+ {
+  "slug": "akcakese",
+  "name": "Akçakese",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Akçakese"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.07277,
+  "lat": 41.03049,
+  "approx": true
+ },
+ {
+  "slug": "dongelli",
+  "name": "Döngelli",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Döngelli"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.18711,
+  "lat": 41.03047,
+  "approx": true
+ },
+ {
+  "slug": "egercili",
+  "name": "Eğercili",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Eğercili"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.29394,
+  "lat": 41.03071,
+  "approx": true
+ },
+ {
+  "slug": "alaybey",
+  "name": "Alaybey",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Alaybey"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.09636,
+  "lat": 41.09365,
+  "approx": true
+ },
+ {
+  "slug": "pinarduzu",
+  "name": "Pınardüzü",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Pınardüzü"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.22193,
+  "lat": 41.11433,
+  "approx": true
+ },
+ {
+  "slug": "agacagil",
+  "name": "Ağaçağıl",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Ağaçağıl"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.24285,
+  "lat": 41.13494,
+  "approx": true
+ },
+ {
+  "slug": "kaymaz-erikli",
+  "name": "Kaymaz Erikli",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Kaymaz Erikli"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.0562,
+  "lat": 41.05188,
+  "approx": true
+ },
+ {
+  "slug": "mulkusehsuvar",
+  "name": "Mülküşehsuvar",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Mülküşehsuvar"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.18864,
+  "lat": 41.10802,
+  "approx": true
+ },
+ {
+  "slug": "kefken",
+  "name": "Kefken",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Kefken"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 29.98353,
+  "lat": 41.13358,
+  "approx": true
+ },
+ {
+  "slug": "dalca",
+  "name": "Dalca",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Dalca"
+  ],
+  "tkgmName": "Dalca",
+  "tkgmId": 122353,
+  "lon": 30.22821,
+  "lat": 41.03075,
+  "approx": true
+ },
+ {
+  "slug": "topluca",
+  "name": "Topluca",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Topluca"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.07242,
+  "lat": 41.11505,
+  "approx": true
+ },
+ {
+  "slug": "teksen",
+  "name": "Teksen",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Teksen"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 29.94251,
+  "lat": 41.09071,
+  "approx": true
+ },
+ {
+  "slug": "omerli",
+  "name": "Ömerli",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Ömerli"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.23118,
+  "lat": 41.0694,
+  "approx": true
+ },
+ {
+  "slug": "akinci",
+  "name": "Akıncı",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Akıncı"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.00623,
+  "lat": 41.1103,
+  "approx": true
+ },
+ {
+  "slug": "ugumce",
+  "name": "Üğümce",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Üğümce"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.05952,
+  "lat": 41.006,
+  "approx": true
+ },
+ {
+  "slug": "goncaaydin",
+  "name": "Goncaaydın",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Goncaaydın"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.35217,
+  "lat": 41.04582,
+  "approx": true
+ },
+ {
+  "slug": "nasuhlar",
+  "name": "Nasuhlar",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Nasuhlar"
+  ],
+  "tkgmName": "Nasuhlar",
+  "tkgmId": 144624,
+  "lon": 30.16609,
+  "lat": 41.13187,
+  "approx": true
+ },
+ {
+  "slug": "bozburun",
+  "name": "Bozburun",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Bozburun"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.27854,
+  "lat": 41.00817,
+  "approx": true
+ },
+ {
+  "slug": "esentepe",
+  "name": "Esentepe",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Esentepe"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.14579,
+  "lat": 41.15529,
+  "approx": true
+ },
+ {
+  "slug": "balci",
+  "name": "Balcı",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Balcı"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.13471,
+  "lat": 41.13695,
+  "approx": true
+ },
+ {
+  "slug": "calyer",
+  "name": "Çalyer",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Çalyer"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.2383,
+  "lat": 41.09342,
+  "approx": true
+ },
+ {
+  "slug": "seyitaliler",
+  "name": "Seyitaliler",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Seyitaliler"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.2114,
+  "lat": 41.04935,
+  "approx": true
+ },
+ {
+  "slug": "terziler",
+  "name": "Terziler",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Terziler"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 29.98827,
+  "lat": 41.04552,
+  "approx": true
+ },
+ {
+  "slug": "sarniclar",
+  "name": "Sarnıçlar",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Sarnıçlar"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.23785,
+  "lat": 41.00694,
+  "approx": true
+ },
+ {
+  "slug": "alefli",
+  "name": "Alefli",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Alefli"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.12817,
+  "lat": 41.00259,
+  "approx": true
+ },
+ {
+  "slug": "gebesler",
+  "name": "Gebeşler",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Gebeşler"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.26515,
+  "lat": 41.02365,
+  "approx": true
+ },
+ {
+  "slug": "akcaova",
+  "name": "Akçaova",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Akçaova"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.13358,
+  "lat": 41.04469,
+  "approx": true
+ },
+ {
+  "slug": "tatarahmet",
+  "name": "Tatarahmet",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Tatarahmet"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.20225,
+  "lat": 41.00388,
+  "approx": true
+ },
+ {
+  "slug": "selimkoy",
+  "name": "Selimköy",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Selimköy"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.2204,
+  "lat": 41.15758,
+  "approx": true
+ },
+ {
+  "slug": "kanatlar",
+  "name": "Kanatlar",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Kanatlar"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.19415,
+  "lat": 41.152,
+  "approx": true
+ },
+ {
+  "slug": "yusufca",
+  "name": "Yusufça",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Yusufça"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.16502,
+  "lat": 41.08666,
+  "approx": true
+ },
+ {
+  "slug": "karaagac",
+  "name": "Karaağaç",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Karaağaç"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.35728,
+  "lat": 41.08914,
+  "approx": true
+ },
+ {
+  "slug": "akdurak",
+  "name": "Akdurak",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Akdurak"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.00316,
+  "lat": 41.02409,
+  "approx": true
+ },
+ {
+  "slug": "sarigazi",
+  "name": "Sarıgazi",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Sarıgazi"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.09714,
+  "lat": 41.04776,
+  "approx": true
+ },
+ {
+  "slug": "akcabeyli",
+  "name": "Akçabeyli",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Akçabeyli"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.20692,
+  "lat": 41.0914,
+  "approx": true
+ },
+ {
+  "slug": "sinanlibilalli",
+  "name": "Sinanlıbilallı",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Sinanlıbilallı"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.24276,
+  "lat": 41.05192,
+  "approx": true
+ },
+ {
+  "slug": "karli",
+  "name": "Karlı",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Karlı"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 29.95313,
+  "lat": 41.04562,
+  "approx": true
+ },
+ {
+  "slug": "ferizli",
+  "name": "Ferizli",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Ferizli"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.02504,
+  "lat": 41.13609,
+  "approx": true
+ },
+ {
+  "slug": "kubuzcu",
+  "name": "Kubuzcu",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Kubuzcu"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.00302,
+  "lat": 41.07275,
+  "approx": true
+ },
+ {
+  "slug": "mancarlar",
+  "name": "Mancarlar",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Mancarlar"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.02499,
+  "lat": 41.04808,
+  "approx": true
+ },
+ {
+  "slug": "cercili",
+  "name": "Çerçili",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Çerçili"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.08321,
+  "lat": 41.07144,
+  "approx": true
+ },
+ {
+  "slug": "camkonak",
+  "name": "Çamkonak",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Çamkonak"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.33394,
+  "lat": 41.10807,
+  "approx": true
+ },
+ {
+  "slug": "ballar",
+  "name": "Ballar",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Ballar"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.29589,
+  "lat": 41.11506,
+  "approx": true
+ },
+ {
+  "slug": "sariahmetler",
+  "name": "Sarıahmetler",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Sarıahmetler"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.04242,
+  "lat": 41.11213,
+  "approx": true
+ },
+ {
+  "slug": "ozbey",
+  "name": "Özbey",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Özbey"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.13357,
+  "lat": 41.09224,
+  "approx": true
+ },
+ {
+  "slug": "selametli",
+  "name": "Selametli",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Selametli"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.03914,
+  "lat": 41.03059,
+  "approx": true
+ },
+ {
+  "slug": "hacimazli",
+  "name": "Hacımazlı",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Hacımazlı"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.10036,
+  "lat": 41.00246,
+  "approx": true
+ },
+ {
+  "slug": "sullu",
+  "name": "Süllü",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Süllü"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.25939,
+  "lat": 41.06773,
+  "approx": true
+ },
+ {
+  "slug": "antapli",
+  "name": "Antaplı",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Antaplı"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.15349,
+  "lat": 41.06962,
+  "approx": true
+ },
+ {
+  "slug": "aydinlik",
+  "name": "Aydınlık",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Aydınlık"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.15383,
+  "lat": 41.11462,
+  "approx": true
+ },
+ {
+  "slug": "hidirlar",
+  "name": "Hıdırlar",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Hıdırlar"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.29962,
+  "lat": 41.1522,
+  "approx": true
+ },
+ {
+  "slug": "incecik",
+  "name": "İncecik",
+  "district": "kandira",
+  "emlakjetNames": [
+   "İncecik"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 29.97051,
+  "lat": 41.07024,
+  "approx": true
+ },
+ {
+  "slug": "elmacik",
+  "name": "Elmacık",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Elmacık"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.26218,
+  "lat": 41.11396,
+  "approx": true
+ },
+ {
+  "slug": "cebeci",
+  "name": "Cebeci",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Cebeci"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.3904,
+  "lat": 41.09166,
+  "approx": true
+ },
+ {
+  "slug": "kerpe",
+  "name": "Kerpe",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Kerpe"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.10876,
+  "lat": 41.10948,
+  "approx": true
+ },
+ {
+  "slug": "orhan",
+  "name": "Orhan",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Orhan"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.15588,
+  "lat": 41.02793,
+  "approx": true
+ },
+ {
+  "slug": "kurtyeri",
+  "name": "Kurtyeri",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Kurtyeri"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.31256,
+  "lat": 41.04608,
+  "approx": true
+ },
+ {
+  "slug": "pinarli",
+  "name": "Pınarlı",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Pınarlı"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.16919,
+  "lat": 41.04668,
+  "approx": true
+ },
+ {
+  "slug": "karadivan",
+  "name": "Karadivan",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Karadivan"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.40969,
+  "lat": 41.06678,
+  "approx": true
+ },
+ {
+  "slug": "bagirganli",
+  "name": "Bağırganlı",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Bağırganlı"
+  ],
+  "tkgmName": "Bağirganli",
+  "tkgmId": 149664,
+  "lon": 30.07542,
+  "lat": 41.1543,
+  "approx": true
+ },
+ {
+  "slug": "hacilar",
+  "name": "Hacılar",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Hacılar"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.01658,
+  "lat": 41.09079,
+  "approx": true
+ },
+ {
+  "slug": "babali",
+  "name": "Babalı",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Babalı"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.31264,
+  "lat": 41.08873,
+  "approx": true
+ },
+ {
+  "slug": "cakmaklar",
+  "name": "Çakmaklar",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Çakmaklar"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.06361,
+  "lat": 41.09004,
+  "approx": true
+ },
+ {
+  "slug": "beyce",
+  "name": "Beyce",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Beyce"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.35563,
+  "lat": 41.13695,
+  "approx": true
+ },
+ {
+  "slug": "hudaverdiler",
+  "name": "Hüdaverdiler",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Hüdaverdiler"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.36864,
+  "lat": 41.10909,
+  "approx": true
+ },
+ {
+  "slug": "pelitpinari",
+  "name": "Pelitpınarı",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Pelitpınarı"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.09511,
+  "lat": 41.13575,
+  "approx": true
+ },
+ {
+  "slug": "bolu",
+  "name": "Bolu",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Bolu"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 29.96552,
+  "lat": 41.11175,
+  "approx": true
+ },
+ {
+  "slug": "hediyeli",
+  "name": "Hediyeli",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Hediyeli"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.11803,
+  "lat": 41.15767,
+  "approx": true
+ },
+ {
+  "slug": "calkoy",
+  "name": "Çalköy",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Çalköy"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.18492,
+  "lat": 41.06735,
+  "approx": true
+ },
+ {
+  "slug": "pirceler",
+  "name": "Pirceler",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Pirceler"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.33789,
+  "lat": 41.02308,
+  "approx": true
+ },
+ {
+  "slug": "kirkarmut",
+  "name": "Kırkarmut",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Kırkarmut"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.32235,
+  "lat": 41.13663,
+  "approx": true
+ },
+ {
+  "slug": "yagcilar",
+  "name": "Yağcılar",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Yağcılar"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.28273,
+  "lat": 41.08942,
+  "approx": true
+ },
+ {
+  "slug": "serefsungur",
+  "name": "Şerefsungur",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Şerefsungur"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.06026,
+  "lat": 41.13681,
+  "approx": true
+ },
+ {
+  "slug": "lokmanli",
+  "name": "Lokmanlı",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Lokmanlı"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 29.98107,
+  "lat": 41.09042,
+  "approx": true
+ },
+ {
+  "slug": "cakircaali",
+  "name": "Çakırcaali",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Çakırcaali"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.04448,
+  "lat": 41.15837,
+  "approx": true
+ },
+ {
+  "slug": "durakli",
+  "name": "Duraklı",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Duraklı"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.11634,
+  "lat": 41.02734,
+  "approx": true
+ },
+ {
+  "slug": "haciseyh",
+  "name": "Hacışeyh",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Hacışeyh"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.17256,
+  "lat": 41.00601,
+  "approx": true
+ },
+ {
+  "slug": "akbal",
+  "name": "Akbal",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Akbal"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.2652,
+  "lat": 41.15647,
+  "approx": true
+ },
+ {
+  "slug": "avdan",
+  "name": "Avdan",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Avdan"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.27773,
+  "lat": 41.04523,
+  "approx": true
+ },
+ {
+  "slug": "kaymaz",
+  "name": "Kaymaz",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Kaymaz"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.20529,
+  "lat": 41.13198,
+  "approx": true
+ },
+ {
+  "slug": "deliveli",
+  "name": "Deliveli",
+  "district": "kandira",
+  "emlakjetNames": [
+   "Deliveli"
+  ],
+  "tkgmName": null,
+  "tkgmId": null,
+  "lon": 30.28328,
+  "lat": 41.13436,
+  "approx": true
+ }
+]
