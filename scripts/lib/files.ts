@@ -25,8 +25,9 @@ export function writeText(rel: string, text: string) {
 export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 export const jitter = (min: number, max: number) => sleep(min + Math.random() * (max - min));
 
+/** Türkiye saatine göre bugünün tarihi (YYYY-AA-GG). */
 export function today(): string {
-  return new Date().toISOString().slice(0, 10);
+  return new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Istanbul" });
 }
 
 /** CLI argümanları: --ilce=kandira --limit=300 --kategori=tarla */

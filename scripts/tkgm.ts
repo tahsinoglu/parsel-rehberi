@@ -9,7 +9,7 @@
  * - Bulunamayanlar data/cache/tkgm-yok.json'da 30 gün tutulur.
  * - İstekler arası 250–300 ms; tek çalıştırmada en fazla `budget` istek (varsayılan 300). Kalan bir sonraki çalıştırmaya.
  */
-import { jitter, readJson, writeJson } from "./lib/files";
+import { jitter, readJson, today, writeJson } from "./lib/files";
 import { getText } from "./lib/http";
 import { edgeProbePoints, ringArea } from "./lib/geo";
 import type { Parcel } from "../src/lib/types";
@@ -92,7 +92,7 @@ function toParcel(f: Feature, village: string, mahalleId: number): Parcel | null
     coordinates: coords.map((r) => r.map(([x, y]) => [+x.toFixed(7), +y.toFixed(7)])),
     vertexCount: coords[0].length,
     neighbors: [],
-    fetchedAt: new Date().toISOString().slice(0, 10),
+    fetchedAt: today(),
   };
 }
 
